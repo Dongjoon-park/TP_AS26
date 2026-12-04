@@ -1,3 +1,39 @@
+# TP_AS26 · NetTLMSim 공동 실험
+
+두 사람이 번갈아 수정할 파일은 [term_project_dse/sa_operators.py](term_project_dse/sa_operators.py)입니다. 12월 3일 최고 기록의 정책을 적용했습니다. 먼저 git pull --ff-only로 동기화한 뒤 EDIT CODE 영역을 수정하고, 해당 파일만 커밋해 push합니다.
+
+## 실험 기록
+
+| 날짜 | 시작 배치 | 최저 EDP (mJ·µs) | 자료 |
+|---|---|---:|---|
+| 11월 30일 | 공식 및 무작위 초기 배치 3개 | 12.0500 | [결과](term_project_dse/dse_out/codex_routing_100/summary.csv) |
+| 12월 3일 | 11월 30일 최고 배치 | 11.6275 | [이력](dec03_followup/energy/measured/run_01_seed0/history.csv) · [최종 배치](dec03_followup/energy/measured/best_LP-SM.json) · [원본 로그](dec03_followup/energy/measured/run_01_seed0/best_logs) |
+
+![12월 3일 EDP 수렴](dec03_followup/energy/measured/figures/convergence.png)
+
+## 실행 환경
+
+저장소 루트가 컨테이너의 /project입니다. 공식 이미지로 새 컨테이너를 실행한 뒤 호스트에서 작업 파일을 복사합니다.
+
+~~~sh
+docker run -dit --name as26-team sdlshinyoungkim/tp_as26@sha256:8dc371b9cfd205a41b0874d339256c725812d4d0ceb277783848e66a4acf8ffc bash
+docker cp term_project_dse/sa_operators.py as26-team:/project/term_project_dse/sa_operators.py
+docker exec -w /project/term_project_dse as26-team python3 check_fixed_regions.py
+docker exec -w /project/term_project_dse as26-team python3 run_dse.py --workspace ../workspaces/manual/TP_AS26 --seeds 0 --iters 100 --save-lp-sm
+~~~
+
+위 명령은 공식 초기 배치에서 시작합니다. 12월 3일 실험을 재현하려면 새 컨테이너에서 아래 명령으로 별도 시작 배치를 준비합니다.
+
+~~~sh
+docker exec -w /project as26-team cp -r workspaces/manual/TP_AS26 workspaces/manual/replay
+docker cp dec03_followup/energy/measured/run_01_seed0/initial_LP-SM.json as26-team:/project/workspaces/manual/replay/stage_4_simulation/LP-SM.json
+docker exec -w /project/term_project_dse as26-team python3 run_dse.py --workspace ../workspaces/manual/replay --seeds 0 --iters 18 --save-lp-sm --save-profiles
+~~~
+
+새 결과를 공유하려면 docker cp로 결과 폴더를 저장소에 복사한 뒤 커밋하고 push합니다.
+
+---
+
 # NetTLM-DSE Docker 사용 가이드
 
 이 컨테이너에는 NetTLM-DSE 실행 환경이 미리 설치되어 있습니다.

@@ -134,7 +134,7 @@ def placement_delta(ctx, model, moved):
     # exact for a relocated fixed traffic matrix, including shared links.
     delay_change = unit * (max(updated4, 0) ** 0.25 - norm4 ** 0.25)
     e_change = net_pj / max(ctx.current["energy_mj"] * 1e9, 1)
-    t_change = 1.35 * delay_change / max(ctx.current["latency_ns"], 1)
+    t_change = 0.15 * delay_change / max(ctx.current["latency_ns"], 1)
     if ctx.objective == "latency":
         return t_change
     if ctx.objective == "energy":
