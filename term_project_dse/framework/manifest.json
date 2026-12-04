@@ -1,0 +1,20 @@
+{
+ "baseline_fixed_sha256": "859dd667e06a387275e83fb4a460ab6ef16f774a53ae81f5c32e77a40816773d",
+ "files": {
+  "run_dse.py": "1a444e76c4880bc168565ed0bee99b7458b555c1ecfd0de39dbc473fe479ba46",
+  "check_fixed_regions.py": "9db80172db8d8c2d86662b5072fc60ad7d44088c4a71488b50508bfa31ff3423",
+  "framework/__init__.py": "1c1f6371c7b26c2fa8704f61a824fd21233ad660c02ed2ddd7aaadc3e416e5cb",
+  "framework/annealing.py": "3b34231346db8b0c52230155123c2466d8c963d2901277ccdb132695421ede8a",
+  "framework/calibrate.py": "df2b51854d273e509058769e6d25bdfda2bdb82b80c054927526853efe629043",
+  "framework/context.py": "5584eb33b0717527150f3f71b943f130396aa5eab11a228df25ba70ed67dde7d",
+  "framework/evaluator.py": "cf29f4c7ebdf529a27e5dec47a6ce42452b21da29cd052fe4271b4df380fb9b7",
+  "framework/figures.py": "4f8441c4be5a0dbaf059a7da33a419d5d6d994d628cb7968021e2b7d6ab9bb13",
+  "framework/integrity.py": "441d1c0e9a36dfba568178b4d52bd81f35793b04c55b8a48d2db2413d63effaf",
+  "framework/operators.py": "8068bd8781cad7e106c7a2d180efc2ebe8af1e174b965646394725524f46bbb3",
+  "framework/sandbox.py": "72cfbae07cba6e24d0640b9ee7eed2d5faf607047e73d8ac618db8352f08c86a",
+  "framework/validator.py": "30e36635fc1aa37fa3ab91ddec4e28a8b9f6bb18d269eec3bbc4ec0afa80b49b",
+  "framework/workspace.py": "02b111ab6b7a9a2d1cc8e6a23ab876c16ca76ecf428905ce8cb60d8c937d0698",
+  "framework/baseline_sa_operators.py": "4a6fde58234a8fe8ddb92e0246afee17cc542d7ea81c507728e263ae213e0001",
+  "framework/temperatures.json": "de79f82eca63071feb0ceacf5a3fa726e74ed51fe1c02c8d4350e2eb98a62c58"
+ }
+}

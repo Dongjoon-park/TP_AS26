@@ -1,0 +1,2 @@
+run,seed,start,initial_objective,best_objective,improvement_pct,vs_workspace_pct,best_iteration,best_latency_ns,best_energy_mj,best_edp,accepted,iterations,step_time_s,wall_s,dir
+1,0,workspace,57712.314328,35368.065358,38.71660533835038,38.71660533835038,99,86578.0,0.408511,35368.065358,24,100,0.016,529.4,/project/term_project_dse/dse_out/codex_reference_100/run_01_seed0

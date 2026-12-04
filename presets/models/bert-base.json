@@ -1,0 +1,23 @@
+{
+  "preset_name": "bert-base",
+  "description": "BERT Base model (12 layers, 768 hidden, 12 heads)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "model_parameters": {
+    "embed_dim": 768,
+    "num_heads": 12,
+    "ff_dim": 3072,
+    "num_layers": 12
+  },
+  "input_config": {
+    "batch_size": 32,
+    "sequence_length": 512
+  },
+  "scale": "base",
+  "complexity_estimate": {
+    "parameters": "110M",
+    "flops_per_token": "22.4G",
+    "memory_footprint": "440MB"
+  }
+}

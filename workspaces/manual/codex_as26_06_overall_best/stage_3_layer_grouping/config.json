@@ -1,0 +1,12 @@
+{
+ "groups": {
+  "layer_group_A": {
+   "nodes": [
+    "v_proj",
+    "matmul",
+    "k_proj",
+    "q_proj"
+   ]
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "preset_name": "qwen3-1.7b-block",
+  "description": "Qwen/Qwen3-1.7B single decoder block: d=2048, H=16, KV=8 (GQA 2:1), head_dim=128, ff=6144, SwiGLU",
+  "model_type": "transformer",
+  "model_class": "QwenDecoderBlock",
+  "model_file": "presets/models/definitions/qwen.py",
+  "model_parameters": {
+    "embed_dim": 2048,
+    "num_heads": 16,
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "ff_dim": 6144,
+    "num_layers": 1
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 512
+  },
+  "scale": "block",
+  "source": "HuggingFace Qwen/Qwen3-1.7B config.json (verified)"
+}

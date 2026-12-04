@@ -1,0 +1,2759 @@
+{
+  "layer_group_A": {
+    "pass_id": 0,
+    "traffic": [
+      {
+        "flow_id": 0,
+        "src": 13,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 1,
+        "src": 13,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 2,
+        "src": 28,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 3,
+        "src": 28,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 4,
+        "src": 33,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 5,
+        "src": 33,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 6,
+        "src": 35,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 7,
+        "src": 35,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 8,
+        "src": 36,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 9,
+        "src": 36,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 10,
+        "src": 38,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 11,
+        "src": 38,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 12,
+        "src": 43,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 13,
+        "src": 43,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 14,
+        "src": 44,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 15,
+        "src": 44,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 16,
+        "src": 46,
+        "tensor_id": "k_proj_output",
+        "dst_list": [29, 41, 20, 18, 26],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 17,
+        "src": 46,
+        "tensor_id": "k_proj_output",
+        "dst_list": [2, 45, 34, 11, 37],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 18,
+        "src": 2,
+        "tensor_id": "matmul_output",
+        "dst_list": [8],
+        "bytes": 210944,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 4,
+            "end": 8
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 103
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 19,
+        "src": 11,
+        "tensor_id": "matmul_output",
+        "dst_list": [40],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 4,
+            "end": 8
+          },
+          {
+            "dim": 2,
+            "start": 308,
+            "end": 410
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 20,
+        "src": 18,
+        "tensor_id": "matmul_output",
+        "dst_list": [23],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "dim": 2,
+            "start": 308,
+            "end": 410
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 21,
+        "src": 20,
+        "tensor_id": "matmul_output",
+        "dst_list": [24],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "dim": 2,
+            "start": 206,
+            "end": 308
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 22,
+        "src": 26,
+        "tensor_id": "matmul_output",
+        "dst_list": [15],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "dim": 2,
+            "start": 410,
+            "end": 512
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 23,
+        "src": 29,
+        "tensor_id": "matmul_output",
+        "dst_list": [47],
+        "bytes": 210944,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 103
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 24,
+        "src": 34,
+        "tensor_id": "matmul_output",
+        "dst_list": [16],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 4,
+            "end": 8
+          },
+          {
+            "dim": 2,
+            "start": 206,
+            "end": 308
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 25,
+        "src": 37,
+        "tensor_id": "matmul_output",
+        "dst_list": [39],
+        "bytes": 208896,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 4,
+            "end": 8
+          },
+          {
+            "dim": 2,
+            "start": 410,
+            "end": 512
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 26,
+        "src": 41,
+        "tensor_id": "matmul_output",
+        "dst_list": [32],
+        "bytes": 210944,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "dim": 2,
+            "start": 103,
+            "end": 206
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 27,
+        "src": 45,
+        "tensor_id": "matmul_output",
+        "dst_list": [31],
+        "bytes": 210944,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 4,
+            "end": 8
+          },
+          {
+            "dim": 2,
+            "start": 103,
+            "end": 206
+          },
+          {
+            "dim": 3,
+            "start": 0,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 28,
+        "src": 1,
+        "tensor_id": "q_proj_output",
+        "dst_list": [29],
+        "bytes": 9984,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 64,
+            "end": 103
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 29,
+        "src": 1,
+        "tensor_id": "q_proj_output",
+        "dst_list": [2],
+        "bytes": 9984,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 64,
+            "end": 103
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 30,
+        "src": 1,
+        "tensor_id": "q_proj_output",
+        "dst_list": [41],
+        "bytes": 6400,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 103,
+            "end": 128
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 31,
+        "src": 1,
+        "tensor_id": "q_proj_output",
+        "dst_list": [45],
+        "bytes": 6400,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 103,
+            "end": 128
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 32,
+        "src": 3,
+        "tensor_id": "q_proj_output",
+        "dst_list": [18],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 320,
+            "end": 384
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 33,
+        "src": 3,
+        "tensor_id": "q_proj_output",
+        "dst_list": [11],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 320,
+            "end": 384
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 34,
+        "src": 4,
+        "tensor_id": "q_proj_output",
+        "dst_list": [20],
+        "bytes": 13312,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 256,
+            "end": 308
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 35,
+        "src": 4,
+        "tensor_id": "q_proj_output",
+        "dst_list": [34],
+        "bytes": 13312,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 256,
+            "end": 308
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 36,
+        "src": 4,
+        "tensor_id": "q_proj_output",
+        "dst_list": [18],
+        "bytes": 3072,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 308,
+            "end": 320
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 37,
+        "src": 4,
+        "tensor_id": "q_proj_output",
+        "dst_list": [11],
+        "bytes": 3072,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 308,
+            "end": 320
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 38,
+        "src": 5,
+        "tensor_id": "q_proj_output",
+        "dst_list": [18],
+        "bytes": 6656,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 384,
+            "end": 410
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 39,
+        "src": 5,
+        "tensor_id": "q_proj_output",
+        "dst_list": [11],
+        "bytes": 6656,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 384,
+            "end": 410
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 40,
+        "src": 5,
+        "tensor_id": "q_proj_output",
+        "dst_list": [26],
+        "bytes": 9728,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 410,
+            "end": 448
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 41,
+        "src": 5,
+        "tensor_id": "q_proj_output",
+        "dst_list": [37],
+        "bytes": 9728,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 410,
+            "end": 448
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 42,
+        "src": 6,
+        "tensor_id": "q_proj_output",
+        "dst_list": [26],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 448,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 43,
+        "src": 6,
+        "tensor_id": "q_proj_output",
+        "dst_list": [37],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 448,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 44,
+        "src": 9,
+        "tensor_id": "q_proj_output",
+        "dst_list": [41],
+        "bytes": 3584,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 192,
+            "end": 206
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 45,
+        "src": 9,
+        "tensor_id": "q_proj_output",
+        "dst_list": [45],
+        "bytes": 3584,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 192,
+            "end": 206
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 46,
+        "src": 9,
+        "tensor_id": "q_proj_output",
+        "dst_list": [20],
+        "bytes": 12800,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 206,
+            "end": 256
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 47,
+        "src": 9,
+        "tensor_id": "q_proj_output",
+        "dst_list": [34],
+        "bytes": 12800,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 206,
+            "end": 256
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 48,
+        "src": 17,
+        "tensor_id": "q_proj_output",
+        "dst_list": [29],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 64
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 49,
+        "src": 17,
+        "tensor_id": "q_proj_output",
+        "dst_list": [2],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 64
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 50,
+        "src": 42,
+        "tensor_id": "q_proj_output",
+        "dst_list": [41],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 128,
+            "end": 192
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 51,
+        "src": 42,
+        "tensor_id": "q_proj_output",
+        "dst_list": [45],
+        "bytes": 16384,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 128,
+            "end": 192
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 52,
+        "src": 10,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 53,
+        "src": 10,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 54,
+        "src": 12,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 55,
+        "src": 12,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 56,
+        "src": 14,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 57,
+        "src": 14,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 58,
+        "src": 19,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 59,
+        "src": 19,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 60,
+        "src": 21,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 61,
+        "src": 21,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 62,
+        "src": 22,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 63,
+        "src": 22,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 64,
+        "src": 25,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 65,
+        "src": 25,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 66,
+        "src": 27,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 67,
+        "src": 27,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 68,
+        "src": 30,
+        "tensor_id": "v_proj_output",
+        "dst_list": [15],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 69,
+        "src": 30,
+        "tensor_id": "v_proj_output",
+        "dst_list": [0],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 70,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [17, 38, 30],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 71,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [17, 36, 27],
+        "bytes": 1792,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 64
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 72,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [1, 36, 27],
+        "bytes": 12800,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 64,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 73,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [1, 35, 10],
+        "bytes": 3584,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 128
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 74,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [42, 35, 10],
+        "bytes": 11008,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 128,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 75,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [42, 28, 12],
+        "bytes": 5376,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 192
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 76,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [9, 28, 12],
+        "bytes": 9216,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 192,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 77,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [9, 13, 19],
+        "bytes": 7168,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 256
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 78,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [4, 13, 19],
+        "bytes": 7424,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 256,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 79,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [4, 43, 22],
+        "bytes": 8960,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 320
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 80,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [3, 43, 22],
+        "bytes": 5632,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 320,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 81,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [3, 46, 14],
+        "bytes": 10752,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 384
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 82,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [5, 46, 14],
+        "bytes": 3840,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 384,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 83,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [5, 44, 25],
+        "bytes": 12544,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 448
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 84,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [6, 44, 25],
+        "bytes": 2048,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 448,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 85,
+        "src": 7,
+        "tensor_id": "x_output",
+        "dst_list": [6, 33, 21],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 256,
+            "end": 512
+          }
+        ]
+      },
+      {
+        "flow_id": 86,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [17, 38, 30],
+        "bytes": 14592,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 0,
+            "end": 57
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 87,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [17, 36, 27],
+        "bytes": 1792,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 57,
+            "end": 64
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 88,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [1, 36, 27],
+        "bytes": 12800,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 64,
+            "end": 114
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 89,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [1, 35, 10],
+        "bytes": 3584,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 114,
+            "end": 128
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 90,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [42, 35, 10],
+        "bytes": 11008,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 128,
+            "end": 171
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 91,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [42, 28, 12],
+        "bytes": 5376,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 171,
+            "end": 192
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 92,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [9, 28, 12],
+        "bytes": 9216,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 192,
+            "end": 228
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 93,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [9, 13, 19],
+        "bytes": 7168,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 228,
+            "end": 256
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 94,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [4, 13, 19],
+        "bytes": 7424,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 256,
+            "end": 285
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 95,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [4, 43, 22],
+        "bytes": 8960,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 285,
+            "end": 320
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 96,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [3, 43, 22],
+        "bytes": 5632,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 320,
+            "end": 342
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 97,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [3, 46, 14],
+        "bytes": 10752,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 342,
+            "end": 384
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 98,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [5, 46, 14],
+        "bytes": 3840,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 384,
+            "end": 399
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 99,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [5, 44, 25],
+        "bytes": 12544,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 399,
+            "end": 448
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 100,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [6, 44, 25],
+        "bytes": 2048,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 448,
+            "end": 456
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      },
+      {
+        "flow_id": 101,
+        "src": 23,
+        "tensor_id": "x_output",
+        "dst_list": [6, 33, 21],
+        "bytes": 14336,
+        "tile": [
+          {
+            "dim": 0,
+            "start": 0,
+            "end": 1
+          },
+          {
+            "dim": 1,
+            "start": 456,
+            "end": 512
+          },
+          {
+            "dim": 2,
+            "start": 0,
+            "end": 256
+          }
+        ]
+      }
+    ],
+    "compute_operations": [
+      {
+        "core": 1,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 2,
+        "ops": 13500416,
+        "node": "matmul",
+        "sram_read": 30464,
+        "sram_write": 13184
+      },
+      {
+        "core": 3,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 4,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 5,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 6,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 9,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 10,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 11,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 12,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 13,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 14,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 17,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 18,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 19,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 20,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 21,
+        "ops": 14680064,
+        "node": "v_proj",
+        "sram_read": 36864,
+        "sram_write": 14336
+      },
+      {
+        "core": 22,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 25,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 26,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 27,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 28,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 29,
+        "ops": 13500416,
+        "node": "matmul",
+        "sram_read": 30464,
+        "sram_write": 13184
+      },
+      {
+        "core": 30,
+        "ops": 14942208,
+        "node": "v_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 33,
+        "ops": 14680064,
+        "node": "k_proj",
+        "sram_read": 36864,
+        "sram_write": 14336
+      },
+      {
+        "core": 34,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 35,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 36,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 37,
+        "ops": 13369344,
+        "node": "matmul",
+        "sram_read": 30208,
+        "sram_write": 13056
+      },
+      {
+        "core": 38,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 41,
+        "ops": 13500416,
+        "node": "matmul",
+        "sram_read": 30464,
+        "sram_write": 13184
+      },
+      {
+        "core": 42,
+        "ops": 16777216,
+        "node": "q_proj",
+        "sram_read": 40960,
+        "sram_write": 16384
+      },
+      {
+        "core": 43,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 44,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      },
+      {
+        "core": 45,
+        "ops": 13500416,
+        "node": "matmul",
+        "sram_read": 30464,
+        "sram_write": 13184
+      },
+      {
+        "core": 46,
+        "ops": 14942208,
+        "node": "k_proj",
+        "sram_read": 37376,
+        "sram_write": 14592
+      }
+    ]
+  }
+}

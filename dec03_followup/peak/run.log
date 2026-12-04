@@ -1,0 +1,10 @@
+TP_AS26 DSE 1.0.0 | workspace /project/workspaces/manual/codex_as26_06_overall_best (layer_group_A) | objective edp | runs 1 x 18 iters | seeds [0] | jobs 1
+out: /project/dec03_followup/peak/result
+Traceback (most recent call last):
+  File "/project/dec03_followup/peak/run_dse.py", line 157, in <module>
+    main()
+  File "/project/dec03_followup/peak/run_dse.py", line 95, in main
+    ev = Evaluator(ws, out / "initial" / "work")
+  File "/project/dec03_followup/peak/framework/evaluator.py", line 139, in __init__
+    raise SimulationError(f"tlm_sim not found at {SIMULATOR}")
+framework.evaluator.SimulationError: tlm_sim not found at /project/dec03_followup/build/bin/tlm_sim

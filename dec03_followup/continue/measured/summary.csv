@@ -1,0 +1,2 @@
+run,seed,start,initial_objective,best_objective,improvement_pct,vs_workspace_pct,best_iteration,best_latency_ns,best_energy_mj,best_edp,accepted,iterations,step_time_s,wall_s,dir
+1,0,workspace,12049.992945,11673.796024000001,3.121967977218586,3.121967977218586,12,30854.0,0.378356,11673.796024000001,7,18,0.756,58.7,/project/dec03_followup/continue/measured/run_01_seed0

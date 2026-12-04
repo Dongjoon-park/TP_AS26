@@ -1,0 +1,29 @@
+{
+  "stage_name": "simulation",
+  "success": true,
+  "message": "Successfully simulated 1 groups",
+  "data": {
+    "summary": {
+      "total_groups": 1,
+      "total_simulation_time_ns": 31635.0,
+      "avg_throughput_ops": 16970789060000.0,
+      "total_energy_mj": 0.380907,
+      "avg_power_effs_ops_per_w": 1409453374198.666,
+      "total_area_mm2": 373.972849,
+      "max_cost_usd": 117.478765
+    },
+    "groups": [
+      {
+        "group_id": "A",
+        "status": "completed",
+        "simulation_time_ns": 31635.0,
+        "throughput_ops": 16970789060000.0,
+        "energy_mj": 0.380907,
+        "area_mm2": 373.972849,
+        "cost_usd": 117.478765,
+        "power_effs_ops_per_w": 1409453374198.666
+      }
+    ]
+  },
+  "timestamp": "2026-11-30T14:00:38.388498"
+}

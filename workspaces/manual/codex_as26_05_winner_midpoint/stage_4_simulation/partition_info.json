@@ -1,0 +1,630 @@
+{
+  "layer_group_A": {
+    "router_38": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 0, 0],
+        "range_hi": [1, 57, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_36": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 57, 0],
+        "range_hi": [1, 114, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_35": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 114, 0],
+        "range_hi": [1, 171, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_28": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 171, 0],
+        "range_hi": [1, 228, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_13": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 228, 0],
+        "range_hi": [1, 285, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_43": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 285, 0],
+        "range_hi": [1, 342, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_46": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 342, 0],
+        "range_hi": [1, 399, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_44": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 399, 0],
+        "range_hi": [1, 456, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_33": [
+      {
+        "node_id": "k_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 56, 512],
+        "range_lo": [0, 456, 0],
+        "range_hi": [1, 512, 512],
+        "bytes": 28672
+      }
+    ],
+    "router_29": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 0, 0, 0],
+        "range_hi": [1, 4, 103, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_41": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 0, 103, 0],
+        "range_hi": [1, 4, 206, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_20": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 206, 0],
+        "range_hi": [1, 4, 308, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_18": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 308, 0],
+        "range_hi": [1, 4, 410, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_26": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 410, 0],
+        "range_hi": [1, 4, 512, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_2": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 4, 0, 0],
+        "range_hi": [1, 8, 103, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_45": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 4, 103, 0],
+        "range_hi": [1, 8, 206, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_34": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 206, 0],
+        "range_hi": [1, 8, 308, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_11": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 308, 0],
+        "range_hi": [1, 8, 410, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_37": [
+      {
+        "node_id": "matmul",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 410, 0],
+        "range_hi": [1, 8, 512, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_17": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 0, 0],
+        "range_hi": [1, 64, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_1": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 64, 0],
+        "range_hi": [1, 128, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_42": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 128, 0],
+        "range_hi": [1, 192, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_9": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 192, 0],
+        "range_hi": [1, 256, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_4": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 256, 0],
+        "range_hi": [1, 320, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_3": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 320, 0],
+        "range_hi": [1, 384, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_5": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 384, 0],
+        "range_hi": [1, 448, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_6": [
+      {
+        "node_id": "q_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 8, 1],
+        "chunk_shape": [1, 64, 512],
+        "range_lo": [0, 448, 0],
+        "range_hi": [1, 512, 512],
+        "bytes": 32768
+      }
+    ],
+    "router_30": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 0, 0],
+        "range_hi": [1, 57, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_27": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 57, 0],
+        "range_hi": [1, 114, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_10": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 114, 0],
+        "range_hi": [1, 171, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_12": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 171, 0],
+        "range_hi": [1, 228, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_19": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 228, 0],
+        "range_hi": [1, 285, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_22": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 285, 0],
+        "range_hi": [1, 342, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_14": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 342, 0],
+        "range_hi": [1, 399, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_25": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 57, 512],
+        "range_lo": [0, 399, 0],
+        "range_hi": [1, 456, 512],
+        "bytes": 29184
+      }
+    ],
+    "router_21": [
+      {
+        "node_id": "v_proj",
+        "node_category": "compute_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 9, 1],
+        "chunk_shape": [1, 56, 512],
+        "range_lo": [0, 456, 0],
+        "range_hi": [1, 512, 512],
+        "bytes": 28672
+      }
+    ],
+    "router_23": [
+      {
+        "node_id": "x",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 1, 2],
+        "chunk_shape": [1, 512, 256],
+        "range_lo": [0, 0, 0],
+        "range_hi": [1, 512, 256],
+        "bytes": 131072
+      },
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 308, 0],
+        "range_hi": [1, 4, 410, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_7": [
+      {
+        "node_id": "x",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 1, 2],
+        "chunk_shape": [1, 512, 256],
+        "range_lo": [0, 0, 256],
+        "range_hi": [1, 512, 512],
+        "bytes": 131072
+      }
+    ],
+    "router_0": [
+      {
+        "node_id": "q_proj_weight",
+        "node_category": "tensor_node",
+        "tensor_shape": [512, 512],
+        "partition_dims": [1, 1],
+        "chunk_shape": [512, 512],
+        "range_lo": [0, 0],
+        "range_hi": [512, 512],
+        "bytes": 262144
+      },
+      {
+        "node_id": "k_proj_weight",
+        "node_category": "tensor_node",
+        "tensor_shape": [512, 512],
+        "partition_dims": [1, 1],
+        "chunk_shape": [512, 512],
+        "range_lo": [0, 0],
+        "range_hi": [512, 512],
+        "bytes": 262144
+      },
+      {
+        "node_id": "v_proj_weight",
+        "node_category": "tensor_node",
+        "tensor_shape": [512, 512],
+        "partition_dims": [1, 1],
+        "chunk_shape": [512, 512],
+        "range_lo": [0, 0],
+        "range_hi": [512, 512],
+        "bytes": 262144
+      },
+      {
+        "node_id": "v_proj_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 1, 2],
+        "chunk_shape": [1, 512, 256],
+        "range_lo": [0, 0, 256],
+        "range_hi": [1, 512, 512],
+        "bytes": 131072
+      }
+    ],
+    "router_15": [
+      {
+        "node_id": "v_proj_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 512, 512],
+        "partition_dims": [1, 1, 2],
+        "chunk_shape": [1, 512, 256],
+        "range_lo": [0, 0, 0],
+        "range_hi": [1, 512, 256],
+        "bytes": 131072
+      },
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 410, 0],
+        "range_hi": [1, 4, 512, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_47": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 0, 0, 0],
+        "range_hi": [1, 4, 103, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_32": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 0, 103, 0],
+        "range_hi": [1, 4, 206, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_24": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 0, 206, 0],
+        "range_hi": [1, 4, 308, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_8": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 4, 0, 0],
+        "range_hi": [1, 8, 103, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_31": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 103, 512],
+        "range_lo": [0, 4, 103, 0],
+        "range_hi": [1, 8, 206, 512],
+        "bytes": 210944
+      }
+    ],
+    "router_16": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 206, 0],
+        "range_hi": [1, 8, 308, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_40": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 308, 0],
+        "range_hi": [1, 8, 410, 512],
+        "bytes": 208896
+      }
+    ],
+    "router_39": [
+      {
+        "node_id": "matmul_output",
+        "node_category": "tensor_node",
+        "tensor_shape": [1, 8, 512, 512],
+        "partition_dims": [1, 2, 5, 1],
+        "chunk_shape": [1, 4, 102, 512],
+        "range_lo": [0, 4, 410, 0],
+        "range_hi": [1, 8, 512, 512],
+        "bytes": 208896
+      }
+    ]
+  }
+}

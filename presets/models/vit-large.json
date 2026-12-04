@@ -1,0 +1,23 @@
+{
+  "preset_name": "vit-large",
+  "description": "ViT-Large/16 model (24 layers, 1024 hidden, 16 heads, patch 16x16)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "model_parameters": {
+    "embed_dim": 1024,
+    "num_heads": 16,
+    "ff_dim": 4096,
+    "num_layers": 24
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 197
+  },
+  "scale": "large",
+  "complexity_estimate": {
+    "parameters": "304M",
+    "flops_per_token": "61.6G",
+    "memory_footprint": "1.2GB"
+  }
+}

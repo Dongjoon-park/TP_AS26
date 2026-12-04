@@ -1,0 +1,165 @@
+{
+ "_meta": {
+  "stage": "simulation",
+  "description": "Simulation config with partitions only - hardware info in ../hardware.json",
+  "dependencies": {
+   "graph": "../stage_1_setup/graph.json",
+   "grouping": "../stage_3_layer_grouping/grouping_config.json",
+   "hardware": "../hardware.json"
+  }
+ },
+ "partitions": {
+  "layer_group_A": {
+   "compute_nodes": {
+    "k_proj": {
+     "router_ids": [
+      30,
+      36,
+      35,
+      27,
+      46,
+      44,
+      33
+     ],
+     "partition_dims": [
+      1,
+      7,
+      1
+     ]
+    },
+    "matmul": {
+     "router_ids": [
+      29,
+      26,
+      34,
+      20,
+      4,
+      2,
+      45,
+      18,
+      41,
+      37
+     ],
+     "partition_dims": [
+      1,
+      2,
+      5,
+      1
+     ]
+    },
+    "q_proj": {
+     "router_ids": [
+      17,
+      13,
+      42,
+      43,
+      25,
+      1,
+      21,
+      19,
+      3,
+      5,
+      6
+     ],
+     "partition_dims": [
+      1,
+      11,
+      1
+     ]
+    },
+    "v_proj": {
+     "router_ids": [
+      38,
+      28,
+      10,
+      12,
+      22,
+      14,
+      11,
+      9
+     ],
+     "partition_dims": [
+      1,
+      8,
+      1
+     ]
+    }
+   },
+   "tensor_nodes": {
+    "x": {
+     "router_ids": [
+      23,
+      31,
+      16,
+      0
+     ],
+     "partition_dims": [
+      1,
+      1,
+      4
+     ]
+    },
+    "q_proj_weight": {
+     "router_ids": [
+      0
+     ],
+     "partition_dims": [
+      1,
+      1
+     ]
+    },
+    "k_proj_weight": {
+     "router_ids": [
+      0
+     ],
+     "partition_dims": [
+      1,
+      1
+     ]
+    },
+    "v_proj_weight": {
+     "router_ids": [
+      0
+     ],
+     "partition_dims": [
+      1,
+      1
+     ]
+    },
+    "v_proj_output": {
+     "router_ids": [
+      39,
+      0,
+      7,
+      0
+     ],
+     "partition_dims": [
+      1,
+      4,
+      1
+     ]
+    },
+    "matmul_output": {
+     "router_ids": [
+      47,
+      32,
+      24,
+      23,
+      15,
+      8,
+      31,
+      16,
+      40,
+      39
+     ],
+     "partition_dims": [
+      1,
+      2,
+      5,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "iteration": 99,
+ "objective": 33661.95406,
+ "latency_ns": 81811.0,
+ "energy_mj": 0.41146,
+ "edp": 33661.95406,
+ "result": {
+  "latency_ns": 81811.0,
+  "energy_mj": 0.41146,
+  "edp": 33661.95406,
+  "energy_breakdown": {
+   "sram_compute_pj": 18139860.1728,
+   "sram_transfer_pj": 1797336.4262400002,
+   "dram_pj": 220249344.0,
+   "noc_pj": 71578316.8,
+   "nop_pj": 90031718.39999999,
+   "mac_pj": 9663676.416,
+   "sram_compute_reads": 1286144.0,
+   "sram_compute_writes": 524288.0,
+   "sram_transfer_reads": 90112.0,
+   "sram_transfer_writes": 90166.0,
+   "dram_reads": 8210.0,
+   "dram_writes": 73728.0,
+   "noc_hops": 699007.0,
+   "nop_hops": 146536.0,
+   "macs": 536870912.0
+  }
+ }
+}

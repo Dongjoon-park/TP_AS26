@@ -1,0 +1,79 @@
+{
+  "preset_name": "36core_12dram",
+  "description": "Very large configuration with 36 Cores and 12 DRAMs",
+  "grid_config": {
+    "grid_x": 8,
+    "grid_y": 6
+  },
+  "components": {
+    "num_cores": 36,
+    "num_drams": 12
+  },
+  "timing_config": {
+    "noc_clk_period": "1ns",
+    "nop_clk_period": "2ns",
+    "core_clk_period": "1ns",
+    "dram_clk_period": "3ns"
+  },
+  "chiplet_config": {
+    "cut_x": [1, 6, 1],
+    "cut_y": [3, 3]
+  },
+  "core_config": {
+    "num_mac_units_per_core": 1024
+  },
+  "network_config": {
+    "num_body_flit": 16,
+    "obuf_depth": 17
+  },
+  "component_mapping": [
+    {"router_id": 0, "type": "dram"},
+    {"router_id": 1, "type": "core"},
+    {"router_id": 2, "type": "core"},
+    {"router_id": 3, "type": "core"},
+    {"router_id": 4, "type": "core"},
+    {"router_id": 5, "type": "core"},
+    {"router_id": 6, "type": "core"},
+    {"router_id": 7, "type": "dram"},
+    {"router_id": 8, "type": "dram"},
+    {"router_id": 9, "type": "core"},
+    {"router_id": 10, "type": "core"},
+    {"router_id": 11, "type": "core"},
+    {"router_id": 12, "type": "core"},
+    {"router_id": 13, "type": "core"},
+    {"router_id": 14, "type": "core"},
+    {"router_id": 15, "type": "dram"},
+    {"router_id": 16, "type": "dram"},
+    {"router_id": 17, "type": "core"},
+    {"router_id": 18, "type": "core"},
+    {"router_id": 19, "type": "core"},
+    {"router_id": 20, "type": "core"},
+    {"router_id": 21, "type": "core"},
+    {"router_id": 22, "type": "core"},
+    {"router_id": 23, "type": "dram"},
+    {"router_id": 24, "type": "dram"},
+    {"router_id": 25, "type": "core"},
+    {"router_id": 26, "type": "core"},
+    {"router_id": 27, "type": "core"},
+    {"router_id": 28, "type": "core"},
+    {"router_id": 29, "type": "core"},
+    {"router_id": 30, "type": "core"},
+    {"router_id": 31, "type": "dram"},
+    {"router_id": 32, "type": "dram"},
+    {"router_id": 33, "type": "core"},
+    {"router_id": 34, "type": "core"},
+    {"router_id": 35, "type": "core"},
+    {"router_id": 36, "type": "core"},
+    {"router_id": 37, "type": "core"},
+    {"router_id": 38, "type": "core"},
+    {"router_id": 39, "type": "dram"},
+    {"router_id": 40, "type": "dram"},
+    {"router_id": 41, "type": "core"},
+    {"router_id": 42, "type": "core"},
+    {"router_id": 43, "type": "core"},
+    {"router_id": 44, "type": "core"},
+    {"router_id": 45, "type": "core"},
+    {"router_id": 46, "type": "core"},
+    {"router_id": 47, "type": "dram"}
+  ]
+}

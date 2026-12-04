@@ -1,0 +1,35 @@
+{
+ "_doc": "Fixed SA temperatures per objective, used by every DSE run (README 2). Measured with `python3 -m framework.calibrate`; edit only together with check_fixed_regions.py --write-manifest.",
+ "objectives": {
+  "edp": {
+   "t_start": 0.020357359095847273,
+   "t_end": 0.0002730022550217485
+  },
+  "latency": {
+   "t_start": 0.035815102201948196,
+   "t_end": 0.00039539905082515577
+  },
+  "energy": {
+   "t_start": 0.009796794913363036,
+   "t_end": 0.0002757638230377589
+  }
+ },
+ "rule": {
+  "t_start": "median(delta+) / ln(1/0.5)",
+  "t_end": "q10(delta+) / ln(1/0.01)",
+  "delta+": "ln(f(neighbour)/f(initial)) > 0 over baseline-operator neighbours of the initial LP-SM"
+ },
+ "calibration": {
+  "workspace": "TP_AS26",
+  "group_id": "layer_group_A",
+  "samples": 200,
+  "seed": 20261124,
+  "initial_result": {
+   "latency_ns": 118516.0,
+   "energy_mj": 0.486958,
+   "edp": 57712.314328
+  },
+  "tlm_sim_sha256": "f5300932298ae02cf2242a69d84fe2c0d858fa5db5aca15e689071fa8c3e4ea4",
+  "date": "2026-11-26"
+ }
+}

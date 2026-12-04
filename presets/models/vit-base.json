@@ -1,0 +1,23 @@
+{
+  "preset_name": "vit-base",
+  "description": "ViT-Base/16 model (12 layers, 768 hidden, 12 heads, patch 16x16)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "model_parameters": {
+    "embed_dim": 768,
+    "num_heads": 12,
+    "ff_dim": 3072,
+    "num_layers": 12
+  },
+  "input_config": {
+    "batch_size": 32,
+    "sequence_length": 197
+  },
+  "scale": "base",
+  "complexity_estimate": {
+    "parameters": "86M",
+    "flops_per_token": "17.6G",
+    "memory_footprint": "344MB"
+  }
+}

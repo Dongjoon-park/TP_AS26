@@ -1,0 +1,12 @@
+{
+  "stage_name": "setup",
+  "success": true,
+  "message": "Successfully created graph with 23 nodes",
+  "data": {
+    "total_nodes": 23,
+    "pe_nodes": 15,
+    "dram_nodes": 8,
+    "model": "bert-block"
+  },
+  "timestamp": "2026-11-26T19:09:14.202889"
+}

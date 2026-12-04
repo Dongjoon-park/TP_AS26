@@ -1,0 +1,29 @@
+TP_AS26 DSE 1.0.0 | workspace /project/workspaces/manual/codex_as26_06_overall_best (layer_group_A) | objective edp | runs 1 x 18 iters | seeds [0] | jobs 1
+out: /project/dec03_followup/peak/measured
+workspace LP-SM: latency 31635 ns, energy 0.380907 mJ, EDP 12050
+initial LP-SM per run: seed 0 = workspace LP-SM, other seeds = random LP-SM of the seed
+temperature (edp, fixed): T_start 0.02036 -> T_end 0.000273
+[run 1 seed 0] initial (workspace LP-SM): lat=31635ns E=0.380907mJ edp=12050
+[run 1 seed 0]    1/18 OP1 T=2.04e-02 lat=31537ns E=0.380907mJ d=-0.0031 acc best=12012.7
+[run 1 seed 0]    2/18 OP2 T=1.58e-02 lat=37562ns E=0.381093mJ d=+0.1753 rej best=12012.7
+[run 1 seed 0]    3/18 OP0 T=1.23e-02 lat=71677ns E=0.425018mJ d=+0.9306 rej best=12012.7
+[run 1 seed 0]    4/18 OP2 T=9.51e-03 lat=37562ns E=0.381093mJ d=+0.1753 rej best=12012.7
+[run 1 seed 0]    5/18 OP2 T=7.38e-03 lat=31979ns E=0.380587mJ d=+0.0131 rej best=12012.7
+[run 1 seed 0]    6/18 OP2 T=5.73e-03 lat=31979ns E=0.380587mJ d=+0.0131 acc best=12012.7
+[run 1 seed 0]    7/18 OP1 T=4.44e-03 lat=36802ns E=0.377805mJ d=+0.1331 rej best=12012.7
+[run 1 seed 0]    8/18 OP4 T=3.45e-03 lat=31904ns E=0.380810mJ d=-0.0018 acc best=12012.7
+[run 1 seed 0]    9/18 OP1 T=2.68e-03 lat=32976ns E=0.380698mJ d=+0.0328 rej best=12012.7
+[run 1 seed 0]   10/18 OP1 T=2.08e-03 lat=32047ns E=0.380587mJ d=+0.0039 rej best=12012.7
+[run 1 seed 0]   11/18 OP2 T=1.61e-03 lat=32760ns E=0.381130mJ d=+0.0273 rej best=12012.7
+[run 1 seed 0]   12/18 OP1 T=1.25e-03 lat=32793ns E=0.380202mJ d=+0.0259 rej best=12012.7
+[run 1 seed 0]   13/18 OP3 T=9.70e-04 lat=54000ns E=0.416475mJ d=+0.6158 rej best=12012.7
+[run 1 seed 0]   14/18 OP3 T=7.53e-04 lat=54000ns E=0.416475mJ d=+0.6158 rej best=12012.7
+[run 1 seed 0]   15/18 OP2 T=5.84e-04 lat=31480ns E=0.381427mJ d=-0.0118 acc best=12007.3
+[run 1 seed 0]   16/18 OP4 T=4.53e-04 lat=31480ns E=0.382645mJ d=+0.0032 rej best=12007.3
+[run 1 seed 0]   17/18 OP4 T=3.52e-04 lat=31480ns E=0.382645mJ d=+0.0032 rej best=12007.3
+[run 1 seed 0]   18/18 OP4 T=2.73e-04 lat=31480ns E=0.382645mJ d=+0.0032 rej best=12007.3
+[run 1 seed 0] done: best 12007.3 (+0.35 % vs its workspace initial, +0.35 % vs workspace LP-SM) at iteration 15
+
+best of 1 runs: run 1 (seed 0), edp 12007.3 (+0.35 % vs its workspace initial, +0.35 % vs workspace LP-SM), latency 31480 ns, energy 0.381427 mJ
+results: /project/dec03_followup/peak/measured
+figures: /project/dec03_followup/peak/measured/figures (convergence.png, operator_selection.png, operator_acceptance.png, operator_improvement.png)

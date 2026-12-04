@@ -1,0 +1,21 @@
+{
+  "preset_name": "qwen2-1.5b-block",
+  "description": "Qwen/Qwen2-1.5B single decoder block: d=1536, H=12, KV=2 (GQA 6:1), head_dim=128, ff=8960, SwiGLU",
+  "model_type": "transformer",
+  "model_class": "QwenDecoderBlock",
+  "model_file": "presets/models/definitions/qwen.py",
+  "model_parameters": {
+    "embed_dim": 1536,
+    "num_heads": 12,
+    "num_kv_heads": 2,
+    "head_dim": 128,
+    "ff_dim": 8960,
+    "num_layers": 1
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 512
+  },
+  "scale": "block",
+  "source": "HuggingFace Qwen/Qwen2-1.5B config.json (verified)"
+}

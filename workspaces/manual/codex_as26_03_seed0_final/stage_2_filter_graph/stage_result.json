@@ -1,0 +1,14 @@
+{
+  "stage": "filter_graph",
+  "status": "success",
+  "filtering_summary": {
+    "nodes_removed": 4,
+    "reconnections_created": 5,
+    "bypass_edges_created": 5
+  },
+  "files": {
+    "graph": "graph.json",
+    "visualization": "graph.png",
+    "config": "config.json"
+  }
+}

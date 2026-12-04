@@ -1,0 +1,4 @@
+run,seed,start,initial_objective,best_objective,improvement_pct,vs_workspace_pct,best_iteration,best_latency_ns,best_energy_mj,best_edp,accepted,iterations,step_time_s,wall_s,dir
+1,0,workspace,57712.314328,33661.95406,41.67283975359763,41.67283975359763,99,81811.0,0.41146,33661.95406,24,100,7.782,656.1,/project/term_project_dse/dse_out/codex_routing_100/run_01_seed0
+2,12,random,24316.866296999997,21056.277015,13.408756055060682,63.51510546721529,28,51159.0,0.411585,21056.277015,5,100,6.429,639.5,/project/term_project_dse/dse_out/codex_routing_100/run_02_seed12
+3,13,random,37897.582217999996,12049.992945,68.20379496590502,79.12058616032009,100,31635.0,0.380907,12049.992945,28,100,7.63,556.8,/project/term_project_dse/dse_out/codex_routing_100/run_03_seed13

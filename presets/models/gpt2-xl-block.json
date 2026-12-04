@@ -1,0 +1,19 @@
+{
+  "preset_name": "gpt2-xl-block",
+  "description": "GPT-2 XL (1.5B) single block: d=1600, H=25, ff=6400 (arch-equivalent to a BERT encoder block for DSE: norm/act nodes are filtered from the graph)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "scale": "block",
+  "model_parameters": {
+    "embed_dim": 1600,
+    "num_heads": 25,
+    "ff_dim": 6400,
+    "num_layers": 1
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 512
+  },
+  "source": "HuggingFace openai-community/gpt2* config.json (n_inner = 4*n_embd)"
+}

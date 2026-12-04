@@ -1,0 +1,23 @@
+{
+  "preset_name": "bert-block",
+  "description": "Single BERT Encoder Block (1 layer only)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "model_parameters": {
+    "embed_dim": 512,
+    "num_heads": 8,
+    "ff_dim": 2048,
+    "num_layers": 1
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 512
+  },
+  "scale": "block",
+  "complexity_estimate": {
+    "parameters": "9.2M",
+    "flops_per_token": "1.9G",
+    "memory_footprint": "37MB"
+  }
+}

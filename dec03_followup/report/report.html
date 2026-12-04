@@ -1,0 +1,15 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>NetTLMSim 최적화 실험 보고서</title>
+<style>body{font:15px/1.65 'Malgun Gothic',sans-serif;color:#193343;max-width:850px;margin:30px auto;padding:0 22px}h1{font-size:26px;margin:4px 0 12px}h2{font-size:18px;color:#096c66;margin:22px 0 5px}p,ul{margin:6px 0}ul{padding-left:21px}table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:5px;text-align:right;border-bottom:1px solid #d5e2e6}th{background:#edf4f5}td:first-child,th:first-child{text-align:left}header{background:#e5f5ef;border-left:5px solid #118570;padding:10px 15px}small{color:#416071}@media print{body{margin:0;font-size:12px}table{font-size:11px}h2{margin-top:13px}}</style>
+<small>AI 시스템 설계　/　TP_AS26　 ·　2026.11.30 – 12.03</small>
+<h1>BERT 연산과 DRAM 배치 최적화 실험</h1>
+<header><b>최저 EDP　12.0500 → 11.6275 mJ·µs　(3.51% 추가 감소)</b><br>공식 초기 배치 대비 79.85% 감소했다. 이번 최고 배치는 지연 30.847 µs, 에너지 0.376940 mJ를 기록했다.</header>
+<h2>11월 30일　출력 타일을 맞춰 전송 횟수를 줄였다</h2>
+<p>36코어·12 DRAM의 BERT layer group A에서 기본 무작위 정책과 트래픽 기반 정책을 세 초기 배치에서 각각 100회 평가했다. 공식 초기 EDP는 57.712였다. 기본 → 트래픽 기반 최저 EDP는 seed 0에서 35.368 → 33.662, seed 12에서 18.607 → 21.056, seed 13에서 21.838 → 12.050이었다. seed 12에서는 기본 정책이 유리했다.</p>
+<ul><li><b>seed 13 · 12회</b>　matmul 출력의 DRAM 분할을 [1,2,1,5]에서 코어와 같은 [1,2,5,1]로 맞췄다. 출력 flow가 50개에서 10개로 줄고 지연은 65.611 → 46.610 µs로 감소했다.</li>
+<li><b>49회 → 100회</b>　중간 최고 EDP 18.566에서 코어 교환과 입출력 분산을 이어갔다. 마지막에 V 출력을 DRAM 3개에서 4개로 분산해 flow가 10개에서 8개로 줄었다. 직전 수락 배치 대비 지연은 35.233 → 31.635 µs로 감소했다.</li></ul>
+<h2>12월 3일　지난 최고 배치에서 네 가지 정책을 비교했다</h2>
+<p>지난 LP-SM을 복제하고 seed 0으로 SA를 재시작했다. 네 정책 모두 18회씩 평가했다. 코어 교환과 DRAM 이동 후보를 고를 때 혼잡 가중치를 1.35에서 0.15 또는 5.0으로 바꿨다. 후보 범위 확대 실험은 점수 허용폭을 넓히고 상위 후보 수를 최대 5개에서 14개로 늘렸다.</p>
+<table><tr><th>정책</th><th>최고 회차</th><th>지연 µs</th><th>에너지 mJ</th><th>EDP mJ·µs</th><th>추가 감소</th></tr><tr><td>기존 정책 유지</td><td>12</td><td>30.854</td><td>0.378356</td><td>11.6738</td><td>3.12%</td></tr><tr><td>에너지 비중 확대</td><td>12</td><td>30.847</td><td>0.376940</td><td>11.6275</td><td>3.51%</td></tr><tr><td>혼잡 비중 확대</td><td>15</td><td>31.480</td><td>0.381427</td><td>12.0073</td><td>0.35%</td></tr><tr><td>후보 범위 확대</td><td>12</td><td>31.559</td><td>0.376691</td><td>11.8880</td><td>1.34%</td></tr></table>
+<h2>최고 기록 갱신 과정　·　에너지 비중 확대</h2><ul><li><b>2회</b>　코어 13 이동 · q_proj → v_proj → 31.405 µs, EDP 11.9521</li><li><b>9회</b>　코어 6 ↔ 25 교환 → 30.847 µs, EDP 11.7008</li><li><b>10회</b>　코어 26 ↔ 34 교환 → 30.847 µs, EDP 11.6677</li><li><b>12회</b>　코어 34 ↔ 41 교환 → 30.847 µs, EDP 11.6275</li></ul>
+<p>에너지 비중을 높인 1회차는 에너지가 0.378187 mJ로 감소했지만 지연이 36.510 µs로 늘어 거절됐다. 코어 교환 시 전송 에너지와 혼잡에 따른 지연을 함께 평가해야 하는 사례다.</p>
+<small>EDP = 시뮬레이션 지연 × 에너지. 회차는 실험별로 계산했다. 추가 실험은 같은 시작점과 난수 시퀀스를 공유하므로 정책 간 중복 후보가 포함된다. 검증 범위는 공식 layer group A와 해당 하드웨어다.</small></html>

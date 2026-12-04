@@ -1,0 +1,40 @@
+{
+  "description": "Configure which operations to keep during graph filtering. Edit 'keep_operations' list to add/remove operations from 'operations_in_graph'.",
+  "operations_in_graph": [
+    "div",
+    "layernorm",
+    "linear",
+    "relu",
+    "softmax"
+  ],
+  "keep_operations": [
+    "linear",
+    "softmax"
+  ],
+  "statistics": {
+    "total_compute_nodes": 23,
+    "total_reshape_nodes": 9,
+    "total_tensor_nodes": 8,
+    "filterable_compute_nodes": 11,
+    "non_filterable_compute_nodes": 12,
+    "operation_counts": {
+      "LINEAR": 6,
+      "DIV": 1,
+      "SOFTMAX": 1,
+      "LAYERNORM": 2,
+      "RELU": 1,
+      "ACTIVATION_READ": 1,
+      "WEIGHT_READ": 6,
+      "MATMUL": 2,
+      "ADD": 2,
+      "ACTIVATION_WRITE": 1
+    },
+    "filterable_operation_counts": {
+      "LINEAR": 6,
+      "DIV": 1,
+      "SOFTMAX": 1,
+      "LAYERNORM": 2,
+      "RELU": 1
+    }
+  }
+}

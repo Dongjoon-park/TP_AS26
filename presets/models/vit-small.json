@@ -1,0 +1,23 @@
+{
+  "preset_name": "vit-small",
+  "description": "Small ViT Encoder Block (reduced dimensions for testing)",
+  "model_type": "transformer",
+  "model_class": "BERTEncoderBlock",
+  "model_file": "presets/models/definitions/bert.py",
+  "model_parameters": {
+    "embed_dim": 384,
+    "num_heads": 6,
+    "ff_dim": 1536,
+    "num_layers": 1
+  },
+  "input_config": {
+    "batch_size": 1,
+    "sequence_length": 197
+  },
+  "scale": "small",
+  "complexity_estimate": {
+    "parameters": "1.8M",
+    "flops_per_token": "0.4G",
+    "memory_footprint": "7MB"
+  }
+}

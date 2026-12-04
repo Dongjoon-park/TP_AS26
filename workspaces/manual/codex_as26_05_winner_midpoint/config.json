@@ -1,0 +1,27 @@
+{
+  "workspace_name": "TP_AS26",
+  "model": "bert-block",
+  "hardware": "36core_12dram",
+  "created_at": "2026-11-26T19:09:13.808800",
+  "current_stage": 4,
+  "mode": "manual",
+  "stages": {
+    "setup": {
+      "completed": true,
+      "timestamp": "2026-11-26T19:09:14.203100"
+    },
+    "filter_graph": {
+      "completed": true,
+      "timestamp": "2026-11-26T19:09:15.827307"
+    },
+    "layer_grouping": {
+      "completed": true,
+      "timestamp": "2026-11-26T19:10:10.715168"
+    },
+    "simulation": {
+      "completed": true,
+      "timestamp": "2026-11-30T13:57:43.991818"
+    }
+  },
+  "last_updated": "2026-11-30T13:57:43.992348"
+}

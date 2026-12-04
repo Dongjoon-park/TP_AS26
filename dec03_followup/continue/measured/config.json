@@ -1,0 +1,59 @@
+{
+ "framework_version": "1.0.0",
+ "workspace": "/project/workspaces/manual/codex_as26_06_overall_best",
+ "group_id": "layer_group_A",
+ "objective": "edp",
+ "runs": 1,
+ "iters": 18,
+ "seeds": [
+  0
+ ],
+ "jobs": 1,
+ "save_lp_sm": true,
+ "save_profiles": true,
+ "temperature": {
+  "t_start": 0.020357359095847273,
+  "t_end": 0.0002730022550217485,
+  "source": "temperatures.json",
+  "calibration": {
+   "workspace": "TP_AS26",
+   "group_id": "layer_group_A",
+   "samples": 200,
+   "seed": 20261124,
+   "initial_result": {
+    "latency_ns": 118516.0,
+    "energy_mj": 0.486958,
+    "edp": 57712.314328
+   },
+   "tlm_sim_sha256": "f5300932298ae02cf2242a69d84fe2c0d858fa5db5aca15e689071fa8c3e4ea4",
+   "date": "2026-11-26"
+  }
+ },
+ "workspace_result": {
+  "latency_ns": 31635.0,
+  "energy_mj": 0.380907,
+  "edp": 12049.992945,
+  "energy_breakdown": {
+   "sram_compute_pj": 18305144.58624,
+   "sram_transfer_pj": 1635397.14048,
+   "dram_pj": 220200960.0,
+   "noc_pj": 61076377.6,
+   "nop_pj": 70025625.6,
+   "mac_pj": 9663676.416,
+   "sram_compute_reads": 1302528.0,
+   "sram_compute_writes": 524288.0,
+   "sram_transfer_reads": 90112.0,
+   "sram_transfer_writes": 73728.0,
+   "dram_reads": 8192.0,
+   "dram_writes": 73728.0,
+   "noc_hops": 596449.0,
+   "nop_hops": 113974.0,
+   "macs": 536870912.0
+  }
+ },
+ "start": {
+  "0": "workspace"
+ },
+ "sa_operators_sha256": "ad8bcc43c2ba6d75c78a3f425e39a8ffe9e23317ebbe94e71c4eb634a8a2518f",
+ "started": "2026-12-03 11:02:12"
+}
