@@ -199,7 +199,33 @@ def tensor_flow_ids(ctx, model, tensor):
     return [i for i, flow in enumerate(model[3]) if flow[4]["tensor"] == name]
 
 
+def rejected_options(ctx, step, prefix=()):
+    """Return choices rejected with this prefix in the current placement."""
+    seen = set()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        choices = row["choices"]
+        if step in choices and all(choices.get(k) == v for k, v in prefix):
+            seen.add(choices[step])
+    return seen
+
+
+def op4_rejected_moves(ctx):
+    """Find fully specified OP4 moves rejected since the last accepted proposal."""
+    rejected = set()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        if row["operator"] == "OP4" and row["accept_prob"] <= 0.05:
+            choices = row["choices"]
+            if all(key in choices for key in ("4-1", "4-2", "4-3")):
+                rejected.add((choices["4-1"], choices["4-2"], choices["4-3"]))
+    return rejected
+
+
 def dram_moves(ctx, model, tensor, partitions, drams):
+    rejected = op4_rejected_moves(ctx)
     info = ctx.tensors[tensor]
     entry = ctx.lpsm["tensor_nodes"][tensor]
     tiles = tensor_tiles(info, entry["partition_dims"])
@@ -217,7 +243,7 @@ def dram_moves(ctx, model, tensor, partitions, drams):
             if box_overlap(box, tiles[part]) == math.prod(hi - lo for lo, hi in box):
                 matching.append((i, src, dests))
         for dram in drams:
-            if dram == source_dram:
+            if dram == source_dram or (tensor, part, dram) in rejected:
                 continue
             moved = [(i, dram if src == source_dram else src,
                       tuple(dram if d == source_dram else d for d in dests))
@@ -426,14 +452,22 @@ def op0_select_layer(ctx, candidates, rng):
     candidates: layer names (str) that have another valid partition_dims for their core count."""
     # EDIT CODE BELOW [0-1]
     choices = []
+    exhausted = []
     for layer in candidates:
         entry = ctx.lpsm["compute_nodes"][layer]
         old = entry["partition_dims"]
         alternatives = factorings(ctx.layers[layer]["dim_limits"], len(entry["router_ids"]))
         old_service = layer_profile(ctx, layer, old)
-        best = min(layer_profile(ctx, layer, d) for d in alternatives if d != old)
+        seen = rejected_options(ctx, "0-2", (("0-1", layer),))
+        valid = [d for d in alternatives if d != old]
+        remaining = [d for d in valid if d not in seen]
+        if not remaining:
+            score = min(layer_profile(ctx, layer, d) for d in valid)
+            exhausted.append(((score - old_service) / ctx.current["latency_ns"], layer))
+            continue
+        best = min(layer_profile(ctx, layer, d) for d in remaining)
         choices.append(((best - old_service) / ctx.current["latency_ns"], layer))
-    return prefer(ctx, choices, rng)
+    return prefer(ctx, choices or exhausted, rng)
     # EDIT CODE ABOVE [0-1]
 
 
@@ -441,6 +475,8 @@ def op0_select_dims(ctx, layer, candidates, rng):
     """[0-2] New partition_dims of `layer`.
     candidates: tuples of int, same product (core count), different from the current dims."""
     # EDIT CODE BELOW [0-2]
+    seen = rejected_options(ctx, "0-2", (("0-1", layer),))
+    candidates = [d for d in candidates if d not in seen] or candidates
     service = [(layer_profile(ctx, layer, dims) / ctx.current["latency_ns"], dims) for dims in candidates]
     return prefer(ctx, service, rng)
     # EDIT CODE ABOVE [0-2]
@@ -456,8 +492,7 @@ def op1_select_cores(ctx, candidates, rng):
     layer partition); ctx.core_owner(r) gives the (layer, index) of the partition on core r."""
     # EDIT CODE BELOW [1-1]
     model = placement_model(ctx)
-    rejected = [row["choices"]["1-1"] for row in ctx.history[-5:]
-                if row["operator"] == "OP1" and not row["accepted"]]
+    rejected = rejected_options(ctx, "1-1")
     pool = [pair for pair in candidates if pair not in rejected] or candidates
     if len(pool) > 850:
         pool = rng.sample(pool, 850)
@@ -503,6 +538,8 @@ def op2_select_core_to_move(ctx, donor, receiver, candidates, rng):
                 partners[d] += flow["amount"]
         if any(d in members for d in dests):
             partners[src] += flow["amount"]
+    seen = rejected_options(ctx, "2-2", (("2-1", (donor, receiver)),))
+    candidates = [core for core in candidates if core not in seen] or candidates
     return min(candidates, key=lambda core: (
         sum(ctx.hops(core, r) + 4 * ctx.d2d_hops(core, r) for r in members) / len(members),
         -partners[core]))
@@ -586,6 +623,9 @@ def op3_select_dram_or_partition(ctx, tensor, action, dims, candidates, rng):
     action "dec": the partition removed; candidates = indices into the tensor's router_ids.
     (Not called for "keep".)"""
     # EDIT CODE BELOW [3-4]
+    prefix = (("3-1", tensor), ("3-2", action), ("3-3", dims))
+    seen = rejected_options(ctx, "3-4", prefix)
+    candidates = [option for option in candidates if option not in seen] or candidates
     entry = ctx.lpsm["tensor_nodes"][tensor]
     count = len(entry["router_ids"])
     partitions = count + {"inc": 1, "dec": -1}[action]
@@ -667,5 +707,9 @@ def op4_select_dram(ctx, tensor, partition, candidates, rng):
     # EDIT CODE BELOW [4-3]
     model = placement_model(ctx)
     ranked = dram_moves(ctx, model, tensor, [partition], candidates)
-    return prefer(ctx, [(score, dram) for score, (_, _, dram) in ranked], rng) if ranked else rng.choice(candidates)
+    if ranked:
+        return prefer(ctx, [(score, dram) for score, (_, _, dram) in ranked], rng)
+    rejected = op4_rejected_moves(ctx)
+    untried = [dram for dram in candidates if (tensor, partition, dram) not in rejected]
+    return rng.choice(untried or candidates)
     # EDIT CODE ABOVE [4-3]
