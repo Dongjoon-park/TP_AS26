@@ -120,6 +120,73 @@ def placement_delta(ctx, model, moved):
             difference[edge] -= flits
         for edge in after - before:
             difference[edge] += flits
+    return link_cost(ctx, model, difference)
+
+
+def use_link_model(ctx):
+    """Use fractional traffic estimates for flows averaging at least 16 packets."""
+    flows = ctx.logs.get("flowID.csv", ())
+    packet_bytes = 32 * ctx.hw["network"].get("num_body_flit", 16)
+    return bool(flows) and sum(f["amount"] for f in flows) >= len(flows) * 16 * packet_bytes
+
+
+def local_transfer_core(ctx, receiver, candidates):
+    flows = ctx.logs.get("flowID.csv", ())
+    members = set(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
+    partners = Counter()
+    for flow in flows:
+        src = flow["src"]
+        dests = tuple(int(r) for r in str(flow["dst"]).split("/") if r)
+        if src in members:
+            for d in dests:
+                partners[d] += flow["amount"]
+        if any(d in members for d in dests):
+            partners[src] += flow["amount"]
+    return min(candidates, key=lambda core: (
+        sum(ctx.hops(core, r) + 4 * ctx.d2d_hops(core, r) for r in members) / len(members),
+        -partners[core]))
+
+
+def transfer_cost(ctx, model, donor, receiver, core, pos):
+    """Approximate repartitioning by overlap of normalized partition intervals."""
+    nodes = ctx.lpsm["compute_nodes"]
+    source = nodes[donor]["router_ids"]
+    target = nodes[receiver]["router_ids"]
+    reduced = tuple(r for r in source if r != core)
+    expanded = target[:pos] + (core,) + target[pos:]
+    routes, clocks, energy, flows, by_core, pressure, peak, norm4 = model
+    shares = {}
+    affected = set()
+    for old, new in ((source, reduced), (target, expanded)):
+        n, m = len(old), len(new)
+        for i, router in enumerate(old):
+            left, right = i * m, (i + 1) * m
+            shares[router] = [(new[j], (min(right, (j + 1) * n) - max(left, j * n)) / m)
+                              for j in range(left // n, (right - 1) // n + 1)]
+            affected.update(by_core.get(router, ()))
+    delta = Counter()
+    for index in affected:
+        src, dests, flits, before, _ = flows[index]
+        for edge in before:
+            delta[edge] -= flits
+        for start, fraction in shares.get(src, ((src, 1.0),)):
+            # A multicast packet traverses a shared link at most once.
+            unused = {}
+            for dest in dests:
+                probability = Counter()
+                for end, weight in shares.get(dest, ((dest, 1.0),)):
+                    if start != end:
+                        for edge in routes[start, end]:
+                            probability[edge] += weight
+                for edge, prob in probability.items():
+                    unused[edge] = unused.get(edge, 1.0) * (1.0 - prob)
+            for edge, miss in unused.items():
+                delta[edge] += flits * fraction * (1.0 - miss)
+    return link_cost(ctx, model, delta)
+
+
+def link_cost(ctx, model, difference):
+    _, clocks, energy, _, _, pressure, peak, norm4 = model
     if not difference:
         return 0.0
     unit = max(peak, 1)
@@ -199,13 +266,25 @@ def tensor_flow_ids(ctx, model, tensor):
     return [i for i, flow in enumerate(model[3]) if flow[4]["tensor"] == name]
 
 
+def rejected_options(ctx, step, prefix=()):
+    """Return choices rejected with this prefix in the current placement."""
+    seen = set()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        choices = row["choices"]
+        if step in choices and all(choices.get(k) == v for k, v in prefix):
+            seen.add(choices[step])
+    return seen
+
+
 def op4_rejected_moves(ctx):
     """Find fully specified OP4 moves rejected since the last accepted proposal."""
     rejected = set()
     for row in reversed(ctx.history):
         if row["accepted"]:
             break
-        if row["operator"] == "OP4":
+        if row["operator"] == "OP4" and row["accept_prob"] <= 0.05:
             choices = row["choices"]
             if all(key in choices for key in ("4-1", "4-2", "4-3")):
                 rejected.add((choices["4-1"], choices["4-2"], choices["4-3"]))
@@ -440,14 +519,22 @@ def op0_select_layer(ctx, candidates, rng):
     candidates: layer names (str) that have another valid partition_dims for their core count."""
     # EDIT CODE BELOW [0-1]
     choices = []
+    exhausted = []
     for layer in candidates:
         entry = ctx.lpsm["compute_nodes"][layer]
         old = entry["partition_dims"]
         alternatives = factorings(ctx.layers[layer]["dim_limits"], len(entry["router_ids"]))
         old_service = layer_profile(ctx, layer, old)
-        best = min(layer_profile(ctx, layer, d) for d in alternatives if d != old)
+        seen = rejected_options(ctx, "0-2", (("0-1", layer),))
+        valid = [d for d in alternatives if d != old]
+        remaining = [d for d in valid if d not in seen]
+        if not remaining:
+            score = min(layer_profile(ctx, layer, d) for d in valid)
+            exhausted.append(((score - old_service) / ctx.current["latency_ns"], layer))
+            continue
+        best = min(layer_profile(ctx, layer, d) for d in remaining)
         choices.append(((best - old_service) / ctx.current["latency_ns"], layer))
-    return prefer(ctx, choices, rng)
+    return prefer(ctx, choices or exhausted, rng)
     # EDIT CODE ABOVE [0-1]
 
 
@@ -455,6 +542,8 @@ def op0_select_dims(ctx, layer, candidates, rng):
     """[0-2] New partition_dims of `layer`.
     candidates: tuples of int, same product (core count), different from the current dims."""
     # EDIT CODE BELOW [0-2]
+    seen = rejected_options(ctx, "0-2", (("0-1", layer),))
+    candidates = [d for d in candidates if d not in seen] or candidates
     service = [(layer_profile(ctx, layer, dims) / ctx.current["latency_ns"], dims) for dims in candidates]
     return prefer(ctx, service, rng)
     # EDIT CODE ABOVE [0-2]
@@ -470,8 +559,7 @@ def op1_select_cores(ctx, candidates, rng):
     layer partition); ctx.core_owner(r) gives the (layer, index) of the partition on core r."""
     # EDIT CODE BELOW [1-1]
     model = placement_model(ctx)
-    rejected = [row["choices"]["1-1"] for row in ctx.history[-5:]
-                if row["operator"] == "OP1" and not row["accepted"]]
+    rejected = rejected_options(ctx, "1-1")
     pool = [pair for pair in candidates if pair not in rejected] or candidates
     if len(pool) > 850:
         pool = rng.sample(pool, 850)
@@ -490,7 +578,15 @@ def op2_select_donor_receiver(ctx, candidates, rng):
     # EDIT CODE BELOW [2-1]
     compute = ctx.lpsm["compute_nodes"]
     choices = []
-    for donor, receiver in candidates:
+    # After two failed cores, explore another transfer direction in this placement.
+    failures = Counter()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        if row["operator"] == "OP2" and row["accept_prob"] <= 0.05:
+            failures[row["choices"]["2-1"]] += 1
+    fresh = [pair for pair in candidates if failures[pair] < 2]
+    for donor, receiver in fresh or candidates:
         a = factorings(ctx.layers[donor]["dim_limits"], len(compute[donor]["router_ids"]) - 1)
         b = factorings(ctx.layers[receiver]["dim_limits"], len(compute[receiver]["router_ids"]) + 1)
         best_a = min(a, key=lambda d: layer_profile(ctx, donor, d))
@@ -506,20 +602,14 @@ def op2_select_core_to_move(ctx, donor, receiver, candidates, rng):
     candidates: router ids (int) of the donor's cores; the partitions after it in the donor's
     router_ids shift up by one."""
     # EDIT CODE BELOW [2-2]
-    flows = ctx.logs.get("flowID.csv", ())
-    members = set(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
-    partners = Counter()
-    for flow in flows:
-        src = flow["src"]
-        dests = tuple(int(r) for r in str(flow["dst"]).split("/") if r)
-        if src in members:
-            for d in dests:
-                partners[d] += flow["amount"]
-        if any(d in members for d in dests):
-            partners[src] += flow["amount"]
-    return min(candidates, key=lambda core: (
-        sum(ctx.hops(core, r) + 4 * ctx.d2d_hops(core, r) for r in members) / len(members),
-        -partners[core]))
+    seen = rejected_options(ctx, "2-2", (("2-1", (donor, receiver)),))
+    pool = [core for core in candidates if core not in seen] or candidates
+    if not use_link_model(ctx):
+        return local_transfer_core(ctx, receiver, pool)
+    model = placement_model(ctx)
+    size = len(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
+    return min(pool, key=lambda core: min(
+        transfer_cost(ctx, model, donor, receiver, core, pos) for pos in range(size + 1)))
     # EDIT CODE ABOVE [2-2]
 
 
@@ -547,7 +637,11 @@ def op2_select_insert_position(ctx, donor, receiver, core, receiver_dims, candid
         return sum((1.5 if i % fastest else 1.0) *
                    (ctx.hops(a, b) + 4 * ctx.d2d_hops(a, b))
                    for i, (a, b) in enumerate(zip(order, order[1:]), 1))
-    return min(candidates, key=locality)
+    if not use_link_model(ctx):
+        return min(candidates, key=locality)
+    model = placement_model(ctx)
+    return min(candidates, key=lambda pos: (
+        transfer_cost(ctx, model, donor, receiver, core, pos), locality(pos)))
     # EDIT CODE ABOVE [2-4]
 
 
@@ -600,6 +694,9 @@ def op3_select_dram_or_partition(ctx, tensor, action, dims, candidates, rng):
     action "dec": the partition removed; candidates = indices into the tensor's router_ids.
     (Not called for "keep".)"""
     # EDIT CODE BELOW [3-4]
+    prefix = (("3-1", tensor), ("3-2", action), ("3-3", dims))
+    seen = rejected_options(ctx, "3-4", prefix)
+    candidates = [option for option in candidates if option not in seen] or candidates
     entry = ctx.lpsm["tensor_nodes"][tensor]
     count = len(entry["router_ids"])
     partitions = count + {"inc": 1, "dec": -1}[action]
