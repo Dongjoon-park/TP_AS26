@@ -1,4 +1,8 @@
-
+Core 이동에 따른 기존 트래픽 재분배 예측
+XY Routing 기반 링크별 혼잡도 계산
+Multicast의 공유 경로 반영
+NoC·NoP 전송 에너지 변화 추정
+예상 통신 비용을 활용한 이동 Core 및 삽입 위치 선정
 
 ![모델별 평균 EDP 감소율과 BERT-small 시드 8171의 4차·7차 수렴 곡선](results-v7/comparison.png)
 
