@@ -199,7 +199,21 @@ def tensor_flow_ids(ctx, model, tensor):
     return [i for i, flow in enumerate(model[3]) if flow[4]["tensor"] == name]
 
 
+def op4_rejected_moves(ctx):
+    """Find fully specified OP4 moves rejected since the last accepted proposal."""
+    rejected = set()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        if row["operator"] == "OP4":
+            choices = row["choices"]
+            if all(key in choices for key in ("4-1", "4-2", "4-3")):
+                rejected.add((choices["4-1"], choices["4-2"], choices["4-3"]))
+    return rejected
+
+
 def dram_moves(ctx, model, tensor, partitions, drams):
+    rejected = op4_rejected_moves(ctx)
     info = ctx.tensors[tensor]
     entry = ctx.lpsm["tensor_nodes"][tensor]
     tiles = tensor_tiles(info, entry["partition_dims"])
@@ -217,7 +231,7 @@ def dram_moves(ctx, model, tensor, partitions, drams):
             if box_overlap(box, tiles[part]) == math.prod(hi - lo for lo, hi in box):
                 matching.append((i, src, dests))
         for dram in drams:
-            if dram == source_dram:
+            if dram == source_dram or (tensor, part, dram) in rejected:
                 continue
             moved = [(i, dram if src == source_dram else src,
                       tuple(dram if d == source_dram else d for d in dests))
@@ -667,5 +681,9 @@ def op4_select_dram(ctx, tensor, partition, candidates, rng):
     # EDIT CODE BELOW [4-3]
     model = placement_model(ctx)
     ranked = dram_moves(ctx, model, tensor, [partition], candidates)
-    return prefer(ctx, [(score, dram) for score, (_, _, dram) in ranked], rng) if ranked else rng.choice(candidates)
+    if ranked:
+        return prefer(ctx, [(score, dram) for score, (_, _, dram) in ranked], rng)
+    rejected = op4_rejected_moves(ctx)
+    untried = [dram for dram in candidates if (tensor, partition, dram) not in rejected]
+    return rng.choice(untried or candidates)
     # EDIT CODE ABOVE [4-3]
