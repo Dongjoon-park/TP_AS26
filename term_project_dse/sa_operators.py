@@ -120,6 +120,73 @@ def placement_delta(ctx, model, moved):
             difference[edge] -= flits
         for edge in after - before:
             difference[edge] += flits
+    return link_cost(ctx, model, difference)
+
+
+def use_link_model(ctx):
+    """Use fractional traffic estimates for flows averaging at least 16 packets."""
+    flows = ctx.logs.get("flowID.csv", ())
+    packet_bytes = 32 * ctx.hw["network"].get("num_body_flit", 16)
+    return bool(flows) and sum(f["amount"] for f in flows) >= len(flows) * 16 * packet_bytes
+
+
+def local_transfer_core(ctx, receiver, candidates):
+    flows = ctx.logs.get("flowID.csv", ())
+    members = set(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
+    partners = Counter()
+    for flow in flows:
+        src = flow["src"]
+        dests = tuple(int(r) for r in str(flow["dst"]).split("/") if r)
+        if src in members:
+            for d in dests:
+                partners[d] += flow["amount"]
+        if any(d in members for d in dests):
+            partners[src] += flow["amount"]
+    return min(candidates, key=lambda core: (
+        sum(ctx.hops(core, r) + 4 * ctx.d2d_hops(core, r) for r in members) / len(members),
+        -partners[core]))
+
+
+def transfer_cost(ctx, model, donor, receiver, core, pos):
+    """Approximate repartitioning by overlap of normalized partition intervals."""
+    nodes = ctx.lpsm["compute_nodes"]
+    source = nodes[donor]["router_ids"]
+    target = nodes[receiver]["router_ids"]
+    reduced = tuple(r for r in source if r != core)
+    expanded = target[:pos] + (core,) + target[pos:]
+    routes, clocks, energy, flows, by_core, pressure, peak, norm4 = model
+    shares = {}
+    affected = set()
+    for old, new in ((source, reduced), (target, expanded)):
+        n, m = len(old), len(new)
+        for i, router in enumerate(old):
+            left, right = i * m, (i + 1) * m
+            shares[router] = [(new[j], (min(right, (j + 1) * n) - max(left, j * n)) / m)
+                              for j in range(left // n, (right - 1) // n + 1)]
+            affected.update(by_core.get(router, ()))
+    delta = Counter()
+    for index in affected:
+        src, dests, flits, before, _ = flows[index]
+        for edge in before:
+            delta[edge] -= flits
+        for start, fraction in shares.get(src, ((src, 1.0),)):
+            # A multicast packet traverses a shared link at most once.
+            unused = {}
+            for dest in dests:
+                probability = Counter()
+                for end, weight in shares.get(dest, ((dest, 1.0),)):
+                    if start != end:
+                        for edge in routes[start, end]:
+                            probability[edge] += weight
+                for edge, prob in probability.items():
+                    unused[edge] = unused.get(edge, 1.0) * (1.0 - prob)
+            for edge, miss in unused.items():
+                delta[edge] += flits * fraction * (1.0 - miss)
+    return link_cost(ctx, model, delta)
+
+
+def link_cost(ctx, model, difference):
+    _, clocks, energy, _, _, pressure, peak, norm4 = model
     if not difference:
         return 0.0
     unit = max(peak, 1)
@@ -511,7 +578,15 @@ def op2_select_donor_receiver(ctx, candidates, rng):
     # EDIT CODE BELOW [2-1]
     compute = ctx.lpsm["compute_nodes"]
     choices = []
-    for donor, receiver in candidates:
+    # After two failed cores, explore another transfer direction in this placement.
+    failures = Counter()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        if row["operator"] == "OP2" and row["accept_prob"] <= 0.05:
+            failures[row["choices"]["2-1"]] += 1
+    fresh = [pair for pair in candidates if failures[pair] < 2]
+    for donor, receiver in fresh or candidates:
         a = factorings(ctx.layers[donor]["dim_limits"], len(compute[donor]["router_ids"]) - 1)
         b = factorings(ctx.layers[receiver]["dim_limits"], len(compute[receiver]["router_ids"]) + 1)
         best_a = min(a, key=lambda d: layer_profile(ctx, donor, d))
@@ -527,22 +602,14 @@ def op2_select_core_to_move(ctx, donor, receiver, candidates, rng):
     candidates: router ids (int) of the donor's cores; the partitions after it in the donor's
     router_ids shift up by one."""
     # EDIT CODE BELOW [2-2]
-    flows = ctx.logs.get("flowID.csv", ())
-    members = set(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
-    partners = Counter()
-    for flow in flows:
-        src = flow["src"]
-        dests = tuple(int(r) for r in str(flow["dst"]).split("/") if r)
-        if src in members:
-            for d in dests:
-                partners[d] += flow["amount"]
-        if any(d in members for d in dests):
-            partners[src] += flow["amount"]
     seen = rejected_options(ctx, "2-2", (("2-1", (donor, receiver)),))
-    candidates = [core for core in candidates if core not in seen] or candidates
-    return min(candidates, key=lambda core: (
-        sum(ctx.hops(core, r) + 4 * ctx.d2d_hops(core, r) for r in members) / len(members),
-        -partners[core]))
+    pool = [core for core in candidates if core not in seen] or candidates
+    if not use_link_model(ctx):
+        return local_transfer_core(ctx, receiver, pool)
+    model = placement_model(ctx)
+    size = len(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
+    return min(pool, key=lambda core: min(
+        transfer_cost(ctx, model, donor, receiver, core, pos) for pos in range(size + 1)))
     # EDIT CODE ABOVE [2-2]
 
 
@@ -570,7 +637,11 @@ def op2_select_insert_position(ctx, donor, receiver, core, receiver_dims, candid
         return sum((1.5 if i % fastest else 1.0) *
                    (ctx.hops(a, b) + 4 * ctx.d2d_hops(a, b))
                    for i, (a, b) in enumerate(zip(order, order[1:]), 1))
-    return min(candidates, key=locality)
+    if not use_link_model(ctx):
+        return min(candidates, key=locality)
+    model = placement_model(ctx)
+    return min(candidates, key=lambda pos: (
+        transfer_cost(ctx, model, donor, receiver, core, pos), locality(pos)))
     # EDIT CODE ABOVE [2-4]
 
 
