@@ -57,7 +57,7 @@ def route_resources(routes, source, destinations):
     """Count a multicast link once, including when paths share a prefix."""
     edges = set()
     for dest in destinations:
-        edges.update(routes[source, dest])
+        edges.update(routes(source, dest))
     return edges
 
 
@@ -74,19 +74,43 @@ def wire_flits(ctx, payload):
 
 
 def placement_model(ctx):
-    routers = tuple(ctx.hw["xy"])
-    routes = {(a, b): xy_links(ctx, a, b) for a in routers for b in routers}
+    """Cache used XY paths locally and price each directed mesh edge once."""
+    paths = {}
+
+    def routes(a, b):
+        key = (a, b)
+        if key not in paths:
+            paths[key] = xy_links(ctx, a, b)
+        return paths[key]
+
     clocks = {}
     energy = {}
     noc = clock_ns(ctx, "noc_clk_period", 1)
     nop = clock_ns(ctx, "nop_clk_period", 2)
     dram = clock_ns(ctx, "dram_clk_period", 3)
-    for path in routes.values():
-        for edge in path:
-            a, b, _ = edge
-            boundary = ctx.chiplet(a) != ctx.chiplet(b)
-            clocks[edge] = (dram if a in ctx.hw["drams"] else noc) if a == b else (nop if boundary else noc)
-            energy[edge] = 0 if a == b else (614.4 if boundary else 102.4)
+    width, height = ctx.hw["grid_x"], ctx.hw["grid_y"]
+    measured = ctx.current.get("energy_breakdown", {})
+    def link_pj(kind, fallback):
+        hops = measured.get(kind + "_hops", 0)
+        cost = measured.get(kind + "_pj")
+        return round(cost / hops, 8) if hops and cost is not None else fallback
+    noc_pj, nop_pj = link_pj("noc", 102.4), link_pj("nop", 614.4)
+    drams = set(ctx.hw["drams"])
+    xcuts = {sum(ctx.hw["chiplet_cut_x"][:i]) for i in range(1, len(ctx.hw["chiplet_cut_x"]))}
+    ycuts = {sum(ctx.hw["chiplet_cut_y"][:i]) for i in range(1, len(ctx.hw["chiplet_cut_y"]))}
+    for a in range(width * height):
+        for direction in (0, 1):
+            edge = (a, a, direction)
+            clocks[edge] = dram if a in drams else noc
+            energy[edge] = 0
+        y, x = divmod(a, width)
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < width and 0 <= ny < height:
+                b = ny * width + nx
+                crossed = (x != nx and max(x, nx) in xcuts) or (y != ny and max(y, ny) in ycuts)
+                edge = (a, b, 0)
+                clocks[edge] = nop if crossed else noc
+                energy[edge] = nop_pj if crossed else noc_pj
 
     flow_by_core = defaultdict(set)
     flows = []
@@ -147,7 +171,7 @@ def local_transfer_core(ctx, receiver, candidates):
         -partners[core]))
 
 
-def transfer_cost(ctx, model, donor, receiver, core, pos):
+def transfer_cost(ctx, model, donor, receiver, core, pos, route_cache=None):
     """Approximate repartitioning by overlap of normalized partition intervals."""
     nodes = ctx.lpsm["compute_nodes"]
     source = nodes[donor]["router_ids"]
@@ -169,20 +193,35 @@ def transfer_cost(ctx, model, donor, receiver, core, pos):
         src, dests, flits, before, _ = flows[index]
         for edge in before:
             delta[edge] -= flits
-        for start, fraction in shares.get(src, ((src, 1.0),)):
-            # A multicast packet traverses a shared link at most once.
-            unused = {}
-            for dest in dests:
-                probability = Counter()
-                for end, weight in shares.get(dest, ((dest, 1.0),)):
-                    if start != end:
-                        for edge in routes[start, end]:
-                            probability[edge] += weight
-                for edge, prob in probability.items():
-                    unused[edge] = unused.get(edge, 1.0) * (1.0 - prob)
-            for edge, miss in unused.items():
-                delta[edge] += flits * fraction * (1.0 - miss)
+        sources = tuple(shares.get(src, ((src, 1.0),)))
+        destinations = tuple(tuple(shares.get(dest, ((dest, 1.0),))) for dest in dests)
+        key = (index, sources, destinations)
+        contributions = route_cache.get(key) if route_cache is not None else None
+        if contributions is None:
+            contributions = op2_route_contributions(routes, flits, sources, destinations)
+            if route_cache is not None and len(route_cache) < 4096:
+                route_cache[key] = contributions
+        for edge, amount in contributions:
+            delta[edge] += amount
     return link_cost(ctx, model, delta)
+
+
+def op2_route_contributions(routes, flits, sources, destinations):
+    contributions = []
+    for start, fraction in sources:
+        # A multicast packet traverses a shared link at most once.
+        unused = {}
+        for options in destinations:
+            probability = Counter()
+            for end, weight in options:
+                if start != end:
+                    for edge in routes(start, end):
+                        probability[edge] += weight
+            for edge, prob in probability.items():
+                unused[edge] = unused.get(edge, 1.0) * (1.0 - prob)
+        for edge, miss in unused.items():
+            contributions.append((edge, flits * fraction * (1.0 - miss)))
+    return contributions
 
 
 def link_cost(ctx, model, difference):
@@ -235,7 +274,7 @@ def axis_tiles(size, parts, alignment):
     limits = []
     left = 0
     for i in range(parts):
-        right = left + alignment * (quotient + (i < extra))
+        right = size if i == parts - 1 else left + alignment * (quotient + (i < extra))
         limits.append((left, right))
         left = right
     return limits
@@ -369,7 +408,11 @@ def factorings(caps, count):
 
 def tensor_split_score(ctx, tensor, dims):
     info = ctx.tensors[tensor]
-    tile_largest = max(math.prod(hi - lo for lo, hi in tile) for tile in tensor_tiles(info, dims))
+    tile_largest = 1
+    for size, label, parts in zip(info["shape"], info["labels"], dims):
+        rule = info["constraints"].get(label, "")
+        align = int(rule.split(":")[1]) if rule.startswith("aligned:") else 1
+        tile_largest *= max(hi - lo for lo, hi in axis_tiles(size, parts, align))
     fragmentation = 0.0
     for peer in info["producers"] + info["consumers"]:
         if peer not in ctx.layers:
@@ -390,133 +433,166 @@ def tensor_split_score(ctx, tensor, dims):
     return tile_largest / max(info["bytes"], 1) + 0.038 * fragmentation + 0.012 * partitions
 
 
-def tensor_insertion_score(ctx, model, tensor, dims, routers):
-    """Approximate a repartition by intersecting measured flows with new shards."""
-    routes, clocks, energy, flows, _, _, _, _ = model
+def op3_observations(ctx, model, tensor):
+    """Reconstruct measured reads and writes only when their old DRAM ownership matches."""
+    _, clocks, energy, flows, _, pressure, _, _ = model
     info = ctx.tensors[tensor]
-    tiles = tensor_tiles(info, dims)
-    traffic = Counter()
-    for i in tensor_flow_ids(ctx, model, tensor):
-        source, destinations, _, _, row = flows[i]
-        box = flow_box(row, info["shape"])
-        size = math.prod(hi - lo for lo, hi in box)
-        if not size:
-            continue
-        for dest_dram, tile in zip(routers, tiles):
-            overlap = box_overlap(box, tile)
-            if not overlap:
-                continue
-            src = dest_dram if source in ctx.hw["drams"] else source
-            dests = tuple(dest_dram if d in ctx.hw["drams"] else d for d in destinations)
-            flits = wire_flits(ctx, overlap * row["amount"] / size)
-            for edge in route_resources(routes, src, dests):
-                traffic[edge] += flits
-    traffic_peak = max((n * clocks[e] for e, n in traffic.items()), default=0)
-    traffic_pj = sum(n * energy[e] for e, n in traffic.items())
-    return (traffic_peak / max(ctx.current["latency_ns"], 1)
-            + traffic_pj / max(ctx.current["energy_mj"] * 1e9, 1))
-
-
-def dram_order_estimator(ctx, model, tensor, dims):
-    """Estimate the change in network service pressure for each DRAM order."""
-    routes, clocks, energy, flows, _, pressure, peak, _ = model
-    info = ctx.tensors[tensor]
-    tiles = tensor_tiles(info, dims)
-    fragments = [[] for tile in tiles]
-    background = pressure.copy()
+    entry = ctx.lpsm["tensor_nodes"][tensor]
+    old_tiles = defaultdict(list)
+    for dram, tile in zip(entry["router_ids"], tensor_tiles(info, entry["partition_dims"])):
+        old_tiles[dram].append(tile)
     drams = set(ctx.hw["drams"])
+    background = pressure.copy()
+    records = []
+    old_wire = 0.0
     for index in tensor_flow_ids(ctx, model, tensor):
-        src, dests, old_flits, old_edges, row = flows[index]
-        if src not in drams and not any(d in drams for d in dests):
+        src, dests, flits, edges, row = flows[index]
+        if src in drams and all(d not in drams for d in dests):
+            owner, source, targets = src, None, dests
+        elif len(dests) == 1 and dests[0] in drams and src not in drams:
+            owner, source, targets = dests[0], src, ()
+        elif src not in drams and all(d not in drams for d in dests):
             continue
+        else:
+            return None
         box = flow_box(row, info["shape"])
+        if any(lo < 0 or hi <= lo or hi > limit for (lo, hi), limit in zip(box, info["shape"])):
+            return None
         volume = math.prod(hi - lo for lo, hi in box)
-        if volume <= 0:
-            continue
-        for edge in old_edges:
-            background[edge] -= old_flits * clocks[edge]
-        for tile_index, tile in enumerate(tiles):
+        if row["amount"] <= 0 or sum(box_overlap(box, tile) for tile in old_tiles[owner]) != volume:
+            return None
+        records.append((source, targets, box, volume, row["amount"]))
+        for edge in edges:
+            background[edge] -= flits * clocks[edge]
+            old_wire += flits * energy[edge]
+    return (records, background, old_wire) if records else None
+
+
+def op3_order_scores(ctx, model, observation, tensor, dims, orders):
+    """Rank full DRAM orders. A convex bound skips orders that cannot win the proxy."""
+    routes, clocks, energy, _, _, _, peak, current4 = model
+    records, background, old_wire = observation
+    unit = max(peak, 1)
+    latency = max(ctx.current["latency_ns"], 1)
+    total_pj = max(ctx.current["energy_mj"] * 1e9, 1)
+    base = {edge: max(0, value) / unit for edge, value in background.items()}
+    background4 = sum(value ** 4 for value in base.values())
+    tiles = tensor_tiles(ctx.tensors[tensor], dims)
+    fragments = [Counter() for tile in tiles]
+    for source, targets, box, volume, amount in records:
+        for index, tile in enumerate(tiles):
             overlap = box_overlap(box, tile)
             if overlap:
-                flits = wire_flits(ctx, row["amount"] * overlap / volume)
-                fragments[tile_index].append((src, dests, flits))
-    unit = max(peak, 1)
-    baseline4 = sum((v / unit) ** 4 for v in background.values())
-    cache = {}
+                payload = (amount * overlap + volume - 1) // volume
+                fragments[index][(source, targets)] += wire_flits(ctx, payload)
 
-    def loads(tile_index, dram):
-        key = (tile_index, dram)
+    def objective(extra4, wire):
+        energy_ratio = max(0, 1 + (wire - old_wire) / total_pj)
+        if ctx.objective == "energy":
+            return energy_ratio
+        service_change = unit * ((background4 + extra4) ** 0.25 - current4 ** 0.25)
+        # Aggregate link service explains only part of the critical-path latency.
+        latency_ratio = max(0, 1 + 0.15 * service_change / latency)
+        return latency_ratio if ctx.objective == "latency" else latency_ratio * energy_ratio
+
+    cache = {}
+    def tile_load(index, dram):
+        key = (index, dram)
         if key not in cache:
-            counts = Counter()
-            for src, dests, flits in fragments[tile_index]:
-                source = dram if src in drams else src
-                targets = tuple(dram if d in drams else d for d in dests)
-                for edge in route_resources(routes, source, targets):
-                    counts[edge] += flits
-            cache[key] = counts
+            load = Counter()
+            wire = 0.0
+            for (source, targets), flits in fragments[index].items():
+                edges = (route_resources(routes, dram, targets) if source is None
+                         else routes(source, dram))
+                for edge in edges:
+                    load[edge] += flits * clocks[edge] / unit
+                    wire += flits * energy[edge]
+            standalone = sum((base[e] + v) ** 4 - base[e] ** 4 for e, v in load.items())
+            cache[key] = (load, standalone, wire)
         return cache[key]
 
-    def score(order):
-        counts = Counter()
-        for i, dram in enumerate(order):
-            counts.update(loads(i, dram))
-        delta4 = 0.0
-        net_pj = 0.0
-        for edge, flits in counts.items():
-            before = background[edge] / unit
-            after = before + flits * clocks[edge] / unit
-            delta4 += after ** 4 - before ** 4
-            net_pj += flits * energy[edge]
-        extra_service = unit * ((baseline4 + delta4) ** 0.25 - baseline4 ** 0.25)
-        return (extra_service / max(ctx.current["latency_ns"], 1)
-                + net_pj / max(ctx.current["energy_mj"] * 1e9, 1))
-
-    return score
-
-
-def op3_plan(ctx, tensor, actions, allowed_dims=None):
-    """Rank (action, shape, DRAM order) by their estimated network impact."""
-    entry = ctx.lpsm["tensor_nodes"][tensor]
-    ids = entry["router_ids"]
-    info = ctx.tensors[tensor]
-    drams = tuple(sorted(set(ctx.hw["drams"]) - set(ids)))
-    count = len(ids)
-    shapes = []
-    for action in actions:
-        partitions = count + {"inc": 1, "dec": -1, "keep": 0}[action]
-        if partitions < 1 or (action == "inc" and not drams):
-            continue
-        dims = allowed_dims if allowed_dims is not None else factorings(info["dim_limits"], partitions)
-        ranked = sorted((tensor_split_score(ctx, tensor, d), d)
-                        for d in dims if d != entry["partition_dims"])
-        if ranked:
-            shapes.append((action, ranked[:2]))
-    # Build the routing model once per callback and use it across legal shapes.
-    model = placement_model(ctx)
-    has_traffic = any(src in ctx.hw["drams"] or any(d in ctx.hw["drams"] for d in dests)
-                      for src, dests, _, _, row in model[3] if row["tensor"] == info["tensor"])
+    bounded = []
+    for order, target, pos in orders:
+        lower4, wire = 0.0, 0.0
+        for index, dram in enumerate(order):
+            _, extra, cost = tile_load(index, dram)
+            lower4 += extra
+            wire += cost
+        bounded.append((objective(lower4, wire), target, pos, wire, order))
     best = None
-    for action, ranked in shapes:
+    for lower, target, pos, wire, order in sorted(bounded):
+        if best is not None and lower > best[0] + 1e-12:
+            break
+        total = Counter()
+        for index, dram in enumerate(order):
+            total.update(tile_load(index, dram)[0])
+        extra4 = sum((base[e] + v) ** 4 - base[e] ** 4 for e, v in total.items())
+        choice = (objective(extra4, wire), target, pos)
+        if best is None or choice < best:
+            best = choice
+    return best
+
+
+def op3_rejected(ctx, tensor):
+    moves = set()
+    for row in reversed(ctx.history):
+        if row["accepted"]:
+            break
+        c = row["choices"]
+        if c.get("3-1") == tensor and row["accept_prob"] <= 0.05:
+            moves.add((c["3-2"], tuple(c["3-3"]), c.get("3-4", 0), c.get("3-5", 0)))
+    return moves
+
+
+def op3_plan(ctx, tensor, actions, allowed_dims=None, targets=None, positions=None):
+    """Choose one coherent count, shape and DRAM order across the four callbacks."""
+    entry = ctx.lpsm["tensor_nodes"][tensor]
+    ids, old = entry["router_ids"], entry["partition_dims"]
+    info = ctx.tensors[tensor]
+    k = len(ids)
+    free = tuple(sorted(set(ctx.hw["drams"]) - set(ids)))
+    model = placement_model(ctx)
+    observation = op3_observations(ctx, model, tensor)
+    rejected = op3_rejected(ctx, tensor)
+    plans = []
+    for action in actions:
+        count = k + {"inc": 1, "dec": -1, "keep": 0}[action]
+        if count < 1 or (action == "inc" and not free):
+            continue
+        dims_list = allowed_dims if allowed_dims is not None else factorings(info["dim_limits"], count)
+        shapes = sorted((tensor_split_score(ctx, tensor, d), d) for d in dims_list
+                        if math.prod(d) == count and d != old)
         if action == "inc":
-            orders = [(ids[:i] + (dram,) + ids[i:], dram, i)
-                      for dram in drams for i in range(count + 1)]
+            orders = [(ids[:p] + (dram,) + ids[p:], dram, p)
+                      for dram in (free if targets is None else targets)
+                      for p in (range(k + 1) if positions is None else positions)]
         elif action == "dec":
-            orders = [(ids[:i] + ids[i+1:], i, 0) for i in range(count)]
+            orders = [(ids[:p] + ids[p+1:], p, 0) for p in (range(k) if targets is None else targets)]
         else:
             orders = [(ids, 0, 0)]
-        for split_cost, dims in ranked:
-            if has_traffic:
-                score = dram_order_estimator(ctx, model, tensor, dims)
-                network, dram_or_part, position = min((score(order), d, i) for order, d, i in orders)
+        for split, dims in shapes[:3]:
+            fresh = [o for o in orders if (action, dims, o[1], o[2]) not in rejected]
+            usable = fresh or orders
+            if observation is None:
+                pressure = model[5]
+                def port_load(order):
+                    return sum(pressure.get((r, r, 0), 0) + pressure.get((r, r, 1), 0) for r in order[0])
+                _, target, pos = min(usable, key=lambda o: (port_load(o), o[1], o[2]))
+                score = split
             else:
-                network = 0.0
-                _, dram_or_part, position = orders[0]
-            # The geometric score also keeps the analytical model from
-            # treating a tiny difference in network cost as a strong signal.
-            candidate = (network + 0.05 * split_cost, split_cost, action, dims, dram_or_part, position)
-            if best is None or candidate < best:
-                best = candidate
-    return best
+                network, target, pos = op3_order_scores(ctx, model, observation, tensor, dims, usable)
+                score = network + 0.05 * split
+            plans.append((not bool(fresh), score, split, action, dims, target, pos))
+    priority = min(c[0] for c in plans)
+    pool = [c for c in plans if c[0] == priority]
+    best = min(pool)
+    geometric = min(pool, key=lambda c: (c[2], c[3], c[4]))
+    incumbent = min(c for c in pool if c[3] == geometric[3])
+    if best[3] != incumbent[3] and incumbent[1] - best[1] <= max(0.002, ctx.temperature):
+        best = incumbent
+    return best[3:]
+
+
 # EDIT CODE ABOVE [helpers]
 
 
@@ -618,9 +694,10 @@ def op2_select_core_to_move(ctx, donor, receiver, candidates, rng):
     if not use_link_model(ctx):
         return local_transfer_core(ctx, receiver, pool)
     model = placement_model(ctx)
+    route_cache = {}
     size = len(ctx.lpsm["compute_nodes"][receiver]["router_ids"])
     return min(pool, key=lambda core: min(
-        transfer_cost(ctx, model, donor, receiver, core, pos) for pos in range(size + 1)))
+        transfer_cost(ctx, model, donor, receiver, core, pos, route_cache) for pos in range(size + 1)))
     # EDIT CODE ABOVE [2-2]
 
 
@@ -651,8 +728,9 @@ def op2_select_insert_position(ctx, donor, receiver, core, receiver_dims, candid
     if not use_link_model(ctx):
         return min(candidates, key=locality)
     model = placement_model(ctx)
+    route_cache = {}
     return min(candidates, key=lambda pos: (
-        transfer_cost(ctx, model, donor, receiver, core, pos), locality(pos)))
+        transfer_cost(ctx, model, donor, receiver, core, pos, route_cache), locality(pos)))
     # EDIT CODE ABOVE [2-4]
 
 
@@ -677,17 +755,9 @@ def op3_select_action(ctx, tensor, candidates, rng):
     """[3-2] "inc" (+1 partition on an unused DRAM), "dec" (-1 partition) or "keep" (same count, other dims).
     candidates: the applicable ones of "dec", "inc", "keep"."""
     # EDIT CODE BELOW [3-2]
-    entry = ctx.lpsm["tensor_nodes"][tensor]
-    old = entry["partition_dims"]
-    count = len(entry["router_ids"])
-    caps = ctx.tensors[tensor]["dim_limits"]
-    counts = {"inc": count + 1, "dec": count - 1, "keep": count}
-    ranked = []
-    for action in candidates:
-        score = min(tensor_split_score(ctx, tensor, d)
-                    for d in factorings(caps, counts[action]) if d != old)
-        ranked.append((score, action))
-    return min(ranked)[1]
+    if len(candidates) == 1:
+        return candidates[0]
+    return op3_plan(ctx, tensor, candidates)[0]
     # EDIT CODE ABOVE [3-2]
 
 
@@ -695,12 +765,9 @@ def op3_select_dims(ctx, tensor, action, candidates, rng):
     """[3-3] New partition_dims of `tensor` (for "keep": different from the current dims).
     candidates: tuples of int whose product is the new partition count."""
     # EDIT CODE BELOW [3-3]
-    if ctx.iteration <= ctx.n_iters // 2:
-        return min(candidates, key=lambda d: tensor_split_score(ctx, tensor, d))
     if len(candidates) == 1:
         return candidates[0]
-    plan = op3_plan(ctx, tensor, (action,), candidates)
-    return plan[3] if plan is not None else rng.choice(candidates)
+    return op3_plan(ctx, tensor, (action,), allowed_dims=candidates)[1]
     # EDIT CODE ABOVE [3-3]
 
 
@@ -709,26 +776,9 @@ def op3_select_dram_or_partition(ctx, tensor, action, dims, candidates, rng):
     action "dec": the partition removed; candidates = indices into the tensor's router_ids.
     (Not called for "keep".)"""
     # EDIT CODE BELOW [3-4]
-    prefix = (("3-1", tensor), ("3-2", action), ("3-3", dims))
-    seen = rejected_options(ctx, "3-4", prefix)
-    candidates = [option for option in candidates if option not in seen] or candidates
-    entry = ctx.lpsm["tensor_nodes"][tensor]
-    count = len(entry["router_ids"])
-    partitions = count + {"inc": 1, "dec": -1}[action]
-    dims_options = factorings(ctx.tensors[tensor]["dim_limits"], partitions)
-    baseline_dims = min(dims_options, key=lambda d: tensor_split_score(ctx, tensor, d))
-    if ctx.iteration <= ctx.n_iters // 2 or dims == baseline_dims:
-        model = placement_model(ctx)
-        ids = ctx.lpsm["tensor_nodes"][tensor]["router_ids"]
-        order_score = dram_order_estimator(ctx, model, tensor, dims)
-        if action == "dec":
-            return min(candidates, key=lambda i: order_score(ids[:i] + ids[i+1:]))
-        def insert_score(dram):
-            return min(order_score(ids[:i] + (dram,) + ids[i:])
-                       for i in range(len(ids) + 1))
-        return prefer(ctx, [(insert_score(dram), dram) for dram in candidates], rng)
-    plan = op3_plan(ctx, tensor, (action,), (dims,))
-    return plan[4] if plan is not None and plan[4] in candidates else rng.choice(candidates)
+    if len(candidates) == 1:
+        return candidates[0]
+    return op3_plan(ctx, tensor, (action,), allowed_dims=(dims,), targets=candidates)[2]
     # EDIT CODE ABOVE [3-4]
 
 
@@ -736,22 +786,9 @@ def op3_select_insert_position(ctx, tensor, dram, candidates, rng):
     """[3-5] action "inc" only: where `dram` goes in the tensor's router_ids.
     candidates: indices 0 .. len(router_ids)."""
     # EDIT CODE BELOW [3-5]
-    action = "inc"
-    entry = ctx.lpsm["tensor_nodes"][tensor]
-    count = len(entry["router_ids"])
-    partitions = count + {"inc": 1, "dec": -1}[action]
-    dims_options = factorings(ctx.tensors[tensor]["dim_limits"], partitions)
-    baseline_dims = min(dims_options, key=lambda d: tensor_split_score(ctx, tensor, d))
-    dims = baseline_dims
-    if ctx.iteration > ctx.n_iters // 2:
-        plan = op3_plan(ctx, tensor, (action,))
-        if plan is not None and plan[3] != baseline_dims:
-            if plan[4] == dram and plan[5] in candidates:
-                return plan[5]
-            dims = plan[3]
-    ids = entry["router_ids"]
-    order_score = dram_order_estimator(ctx, placement_model(ctx), tensor, dims)
-    return min(candidates, key=lambda i: order_score(ids[:i] + (dram,) + ids[i:]))
+    if len(candidates) == 1:
+        return candidates[0]
+    return op3_plan(ctx, tensor, ("inc",), targets=(dram,), positions=candidates)[3]
     # EDIT CODE ABOVE [3-5]
 
 
