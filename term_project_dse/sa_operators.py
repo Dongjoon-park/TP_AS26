@@ -213,6 +213,9 @@ def prefer(ctx, ranked, rng):
     """Explore close analytical choices and avoid repeating rejected moves."""
     ranked = sorted(ranked, key=lambda pair: pair[0])
     bound = ranked[0][0] + max(0.0015, ctx.temperature * 0.16)
+    # As SA cools, narrow the near-tie band for all step scores.
+    if ctx.iteration > ctx.n_iters // 2:
+        bound = ranked[0][0] + ctx.temperature * 0.16
     shortlist = [choice for score, choice in ranked[:5] if score <= bound]
     return rng.choice(shortlist)
 
@@ -337,7 +340,13 @@ def layer_profile(ctx, layer, dims):
     local_bytes = sum(math.prod(math.ceil(n / factors.get(label, 1))
                                for n, label in zip(inp["shape"], inp["labels"]))
                       for inp in info["inputs"] if not inp["is_weight"])
-    return calc + local_bytes / 32 + math.prod(axes) / 32
+    # Price repeated input reads on axes absent from each input tensor.
+    replicated = 0
+    for inp in info["inputs"]:
+        if not inp["is_weight"]:
+            copies = math.prod(factors[k] for k in labels if k not in inp["labels"])
+            replicated += (copies - 1) * math.prod(inp["shape"])
+    return calc + (local_bytes + math.prod(axes) + replicated / math.prod(dims)) / 32
 
 
 def layer_transfer_score(ctx, donor, receiver, dims_donor, dims_receiver):
@@ -563,7 +572,9 @@ def op1_select_cores(ctx, candidates, rng):
     pool = [pair for pair in candidates if pair not in rejected] or candidates
     if len(pool) > 850:
         pool = rng.sample(pool, 850)
-    return prefer(ctx, [(core_swap_score(ctx, model, a, b), (a, b)) for a, b in pool], rng)
+    ranked = [(core_swap_score(ctx, model, a, b), (a, b)) for a, b in pool]
+    improving = [item for item in ranked if item[0] < 0]
+    return prefer(ctx, improving or ranked, rng)
     # EDIT CODE ABOVE [1-1]
 
 
@@ -654,6 +665,10 @@ def op3_select_tensor(ctx, candidates, rng):
     # EDIT CODE BELOW [3-1]
     compute = ctx.lpsm["tensor_nodes"]
     weights = [ctx.tensors[t]["bytes"] / max(1, len(set(compute[t]["router_ids"]))) for t in candidates]
+    # A rejected split can otherwise be proposed again for the same tensor.
+    rejected = rejected_options(ctx, "3-1")
+    fresh = [0 if t in rejected else w for t, w in zip(candidates, weights)]
+    weights = fresh if any(fresh) else weights
     return rng.choices(candidates, weights=[math.sqrt(w) for w in weights], k=1)[0]
     # EDIT CODE ABOVE [3-1]
 
@@ -754,7 +769,8 @@ def op4_select_tensor(ctx, candidates, rng):
         ranked = dram_moves(ctx, model, tensor, range(count), ctx.hw["drams"])
         if ranked:
             scored.append((ranked[0][0], tensor))
-    return prefer(ctx, scored, rng) if scored else rng.choice(candidates)
+    improving = [item for item in scored if item[0] < 0]
+    return prefer(ctx, improving or scored, rng) if scored else rng.choice(candidates)
     # EDIT CODE ABOVE [4-1]
 
 
