@@ -1,0 +1,1 @@
+{"source_filter": "config.json", "available_nodes": ["add", "add_1", "down_proj", "gate_proj", "k_proj", "matmul", "matmul_1", "mul", "out_proj", "q_proj", "softmax", "up_proj", "v_proj"], "groups": {"layer_group_1": {"nodes": ["softmax", "matmul_1", "out_proj", "add"]}}}

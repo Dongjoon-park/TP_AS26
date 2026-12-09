@@ -1,0 +1,4 @@
+router_id,read_count(R),write_count(W),access_count(R+W),eff_BW
+8,2394,9552,11946,5.88364
+16,7182,4784,11966,4.97463
+24,4760,0,4760,1.87892

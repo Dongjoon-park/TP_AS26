@@ -1,0 +1,204 @@
+{
+ "_meta": {
+  "stage": "simulation",
+  "description": "Simulation config with partitions only",
+  "dependencies": {
+   "graph": "../stage_1_setup/graph.json",
+   "grouping": "../stage_3_layer_grouping/grouping_config.json",
+   "hardware": "../hardware.json"
+  },
+  "init_lp_sm": "random",
+  "seed": 1207
+ },
+ "partitions": {
+  "layer_group_1": {
+   "compute_nodes": {
+    "matmul": {
+     "router_ids": [
+      43,
+      3,
+      10,
+      35,
+      22,
+      6,
+      26,
+      37,
+      34,
+      21,
+      9,
+      14,
+      1,
+      12
+     ],
+     "partition_dims": [
+      1,
+      2,
+      7,
+      1
+     ],
+     "logical_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    "matmul_1": {
+     "router_ids": [
+      29,
+      18,
+      41,
+      13,
+      19,
+      36,
+      33,
+      20,
+      4,
+      46,
+      27,
+      38,
+      11,
+      44
+     ],
+     "partition_dims": [
+      1,
+      2,
+      7,
+      1
+     ],
+     "logical_ids": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    "softmax": {
+     "router_ids": [
+      5,
+      28,
+      25,
+      30,
+      2,
+      45,
+      17,
+      42
+     ],
+     "partition_dims": [
+      1,
+      1,
+      8,
+      1
+     ],
+     "logical_ids": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    }
+   },
+   "tensor_nodes": {
+    "q_proj_output": {
+     "is_reference": false,
+     "source_group": "0",
+     "logical_ids": [
+      0,
+      1,
+      2
+     ],
+     "router_ids": [
+      16,
+      24,
+      7
+     ],
+     "partition_dims": [
+      1,
+      1,
+      3
+     ]
+    },
+    "k_proj_output": {
+     "is_reference": false,
+     "source_group": "0",
+     "logical_ids": [
+      3,
+      4,
+      5
+     ],
+     "router_ids": [
+      47,
+      0,
+      23
+     ],
+     "partition_dims": [
+      1,
+      1,
+      3
+     ]
+    },
+    "v_proj_output": {
+     "is_reference": false,
+     "source_group": "0",
+     "logical_ids": [
+      6,
+      7,
+      8
+     ],
+     "router_ids": [
+      39,
+      15,
+      40
+     ],
+     "partition_dims": [
+      1,
+      3,
+      1
+     ]
+    },
+    "matmul_1_output": {
+     "router_ids": [
+      31,
+      32,
+      8
+     ],
+     "partition_dims": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "logical_ids": [
+      9,
+      10,
+      11
+     ]
+    }
+   }
+  }
+ }
+}

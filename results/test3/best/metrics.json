@@ -1,0 +1,22 @@
+{
+  "latency_ns": 9217.0,
+  "energy_mj": 0.054453,
+  "edp": 501.893301,
+  "energy_breakdown": {
+    "sram_compute_pj": 12828953.571840001,
+    "sram_transfer_pj": 423677.21472000005,
+    "dram_pj": 19063296.0,
+    "noc_pj": 10273689.600000001,
+    "nop_pj": 7154688.0,
+    "mac_pj": 4708634.112,
+    "sram_compute_reads": 1017744.0,
+    "sram_compute_writes": 260040.0,
+    "sram_transfer_reads": 18912.0,
+    "sram_transfer_writes": 23640.0,
+    "dram_reads": 4728.0,
+    "dram_writes": 2364.0,
+    "noc_hops": 100329.0,
+    "nop_hops": 11645.0,
+    "macs": 261590784.0
+  }
+}

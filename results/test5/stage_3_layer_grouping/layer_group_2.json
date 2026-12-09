@@ -1,0 +1,535 @@
+{
+  "graph_id": "qwen2-0.5b-block_layer_group_2",
+  "group_id": "2",
+  "nodes": {
+    "gate_proj": {
+      "node_id": "gate_proj",
+      "operation_type": "linear",
+      "resource_type": "core",
+      "input_edges": [
+        "add_output_to_gate_proj",
+        "gate_proj_weight_to_gate_proj"
+      ],
+      "output_edges": [
+        "gate_proj_to_mul_0"
+      ],
+      "einsum_equation": "bsi,io->bso",
+      "ops": 2231369728,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "up_proj": {
+      "node_id": "up_proj",
+      "operation_type": "linear",
+      "resource_type": "core",
+      "input_edges": [
+        "add_output_to_up_proj",
+        "up_proj_weight_to_up_proj"
+      ],
+      "output_edges": [
+        "up_proj_to_mul_1"
+      ],
+      "einsum_equation": "bsi,io->bso",
+      "ops": 2231369728,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "mul": {
+      "node_id": "mul",
+      "operation_type": "mul",
+      "resource_type": "core",
+      "input_edges": [
+        "up_proj_to_mul_1",
+        "gate_proj_to_mul_0"
+      ],
+      "output_edges": [
+        "mul_to_down_proj_0"
+      ],
+      "einsum_equation": "bse,bse->bse",
+      "ops": 2490368,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "down_proj": {
+      "node_id": "down_proj",
+      "operation_type": "linear",
+      "resource_type": "core",
+      "input_edges": [
+        "mul_to_down_proj_0",
+        "down_proj_weight_to_down_proj"
+      ],
+      "output_edges": [
+        "down_proj_to_add_1_1"
+      ],
+      "einsum_equation": "bsi,io->bso",
+      "ops": 2231369728,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "add_1": {
+      "node_id": "add_1",
+      "operation_type": "add",
+      "resource_type": "core",
+      "input_edges": [
+        "down_proj_to_add_1_1",
+        "add_output_to_add_1"
+      ],
+      "output_edges": [
+        "add_1_to_output_0"
+      ],
+      "einsum_equation": "bse,bse->bse",
+      "ops": 458752,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "gate_proj_weight": {
+      "node_id": "gate_proj_weight",
+      "operation_type": "weight_read",
+      "resource_type": "dram",
+      "input_edges": [],
+      "output_edges": [
+        "gate_proj_weight_to_gate_proj"
+      ],
+      "einsum_equation": "io->io",
+      "ops": null,
+      "partition_constraints": null
+    },
+    "up_proj_weight": {
+      "node_id": "up_proj_weight",
+      "operation_type": "weight_read",
+      "resource_type": "dram",
+      "input_edges": [],
+      "output_edges": [
+        "up_proj_weight_to_up_proj"
+      ],
+      "einsum_equation": "io->io",
+      "ops": null,
+      "partition_constraints": null
+    },
+    "down_proj_weight": {
+      "node_id": "down_proj_weight",
+      "operation_type": "weight_read",
+      "resource_type": "dram",
+      "input_edges": [],
+      "output_edges": [
+        "down_proj_weight_to_down_proj"
+      ],
+      "einsum_equation": "io->io",
+      "ops": null,
+      "partition_constraints": null
+    },
+    "add_output": {
+      "node_id": "add_output",
+      "operation_type": "activation_read",
+      "resource_type": "dram",
+      "input_edges": [],
+      "output_edges": [
+        "add_output_to_add_1"
+      ],
+      "einsum_equation": "bse->bse",
+      "ops": null,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    },
+    "output": {
+      "node_id": "output",
+      "operation_type": "activation_write",
+      "resource_type": "dram",
+      "input_edges": [
+        "add_1_to_output_0"
+      ],
+      "output_edges": [],
+      "einsum_equation": "bse->bse",
+      "ops": null,
+      "partition_constraints": {
+        "b": "no_split"
+      }
+    }
+  },
+  "edges": {
+    "gate_proj_weight_to_gate_proj": {
+      "edge_id": "gate_proj_weight_to_gate_proj",
+      "source_node": "gate_proj_weight",
+      "target_node": "gate_proj",
+      "tensor_ref": "gate_proj_weight",
+      "transform_chain": null
+    },
+    "up_proj_weight_to_up_proj": {
+      "edge_id": "up_proj_weight_to_up_proj",
+      "source_node": "up_proj_weight",
+      "target_node": "up_proj",
+      "tensor_ref": "up_proj_weight",
+      "transform_chain": null
+    },
+    "up_proj_to_mul_1": {
+      "edge_id": "up_proj_to_mul_1",
+      "source_node": "up_proj",
+      "target_node": "mul",
+      "tensor_ref": "up_proj_output",
+      "transform_chain": null
+    },
+    "mul_to_down_proj_0": {
+      "edge_id": "mul_to_down_proj_0",
+      "source_node": "mul",
+      "target_node": "down_proj",
+      "tensor_ref": "mul_output",
+      "transform_chain": null
+    },
+    "down_proj_weight_to_down_proj": {
+      "edge_id": "down_proj_weight_to_down_proj",
+      "source_node": "down_proj_weight",
+      "target_node": "down_proj",
+      "tensor_ref": "down_proj_weight",
+      "transform_chain": null
+    },
+    "down_proj_to_add_1_1": {
+      "edge_id": "down_proj_to_add_1_1",
+      "source_node": "down_proj",
+      "target_node": "add_1",
+      "tensor_ref": "down_proj_output",
+      "transform_chain": null
+    },
+    "add_output_to_gate_proj": {
+      "edge_id": "add_output_to_gate_proj",
+      "source_node": "add_output",
+      "target_node": "gate_proj",
+      "tensor_ref": "add_output",
+      "transform_chain": null
+    },
+    "add_output_to_up_proj": {
+      "edge_id": "add_output_to_up_proj",
+      "source_node": "add_output",
+      "target_node": "up_proj",
+      "tensor_ref": "add_output",
+      "transform_chain": null
+    },
+    "add_output_to_add_1": {
+      "edge_id": "add_output_to_add_1",
+      "source_node": "add_output",
+      "target_node": "add_1",
+      "tensor_ref": "add_output",
+      "transform_chain": null
+    },
+    "gate_proj_to_mul_0": {
+      "edge_id": "gate_proj_to_mul_0",
+      "source_node": "gate_proj",
+      "target_node": "mul",
+      "tensor_ref": "gate_proj_output",
+      "transform_chain": null
+    },
+    "add_1_to_output_0": {
+      "edge_id": "add_1_to_output_0",
+      "source_node": "add_1",
+      "target_node": "output",
+      "tensor_ref": "add_1_output",
+      "transform_chain": null
+    }
+  },
+  "tensor_registry": {
+    "tensors": {
+      "x_output": {
+        "tensor_name": "x_output",
+        "producer_node": "x",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "q_proj_weight": {
+        "tensor_name": "q_proj_weight",
+        "producer_node": "q_proj_weight",
+        "shape": [
+          896,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 802816
+      },
+      "q_proj_output": {
+        "tensor_name": "q_proj_output",
+        "producer_node": "q_proj",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "k_proj_weight": {
+        "tensor_name": "k_proj_weight",
+        "producer_node": "k_proj_weight",
+        "shape": [
+          896,
+          128
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 114688
+      },
+      "k_proj_output": {
+        "tensor_name": "k_proj_output",
+        "producer_node": "k_proj",
+        "shape": [
+          1,
+          512,
+          128
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 65536
+      },
+      "v_proj_weight": {
+        "tensor_name": "v_proj_weight",
+        "producer_node": "v_proj_weight",
+        "shape": [
+          896,
+          128
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 114688
+      },
+      "v_proj_output": {
+        "tensor_name": "v_proj_output",
+        "producer_node": "v_proj",
+        "shape": [
+          1,
+          512,
+          128
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 65536
+      },
+      "matmul_output": {
+        "tensor_name": "matmul_output",
+        "producer_node": "matmul",
+        "shape": [
+          1,
+          2,
+          3584,
+          512
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 3670016
+      },
+      "truediv_output": {
+        "tensor_name": "truediv_output",
+        "producer_node": "truediv",
+        "shape": [
+          1,
+          2,
+          3584,
+          512
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 3670016
+      },
+      "softmax_output": {
+        "tensor_name": "softmax_output",
+        "producer_node": "softmax",
+        "shape": [
+          1,
+          2,
+          3584,
+          512
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 3670016
+      },
+      "matmul_1_output": {
+        "tensor_name": "matmul_1_output",
+        "producer_node": "matmul_1",
+        "shape": [
+          1,
+          2,
+          3584,
+          64
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "out_proj_weight": {
+        "tensor_name": "out_proj_weight",
+        "producer_node": "out_proj_weight",
+        "shape": [
+          896,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 802816
+      },
+      "out_proj_output": {
+        "tensor_name": "out_proj_output",
+        "producer_node": "out_proj",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "add_output": {
+        "tensor_name": "add_output",
+        "producer_node": "add",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "norm1_output": {
+        "tensor_name": "norm1_output",
+        "producer_node": "norm1",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "gate_proj_weight": {
+        "tensor_name": "gate_proj_weight",
+        "producer_node": "gate_proj_weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 4358144
+      },
+      "gate_proj_output": {
+        "tensor_name": "gate_proj_output",
+        "producer_node": "gate_proj",
+        "shape": [
+          1,
+          512,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 2490368
+      },
+      "silu_output": {
+        "tensor_name": "silu_output",
+        "producer_node": "silu",
+        "shape": [
+          1,
+          512,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 2490368
+      },
+      "up_proj_weight": {
+        "tensor_name": "up_proj_weight",
+        "producer_node": "up_proj_weight",
+        "shape": [
+          896,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 4358144
+      },
+      "up_proj_output": {
+        "tensor_name": "up_proj_output",
+        "producer_node": "up_proj",
+        "shape": [
+          1,
+          512,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 2490368
+      },
+      "mul_output": {
+        "tensor_name": "mul_output",
+        "producer_node": "mul",
+        "shape": [
+          1,
+          512,
+          4864
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 2490368
+      },
+      "down_proj_weight": {
+        "tensor_name": "down_proj_weight",
+        "producer_node": "down_proj_weight",
+        "shape": [
+          4864,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": true,
+        "num_bytes": 4358144
+      },
+      "down_proj_output": {
+        "tensor_name": "down_proj_output",
+        "producer_node": "down_proj",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "add_1_output": {
+        "tensor_name": "add_1_output",
+        "producer_node": "add_1",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      },
+      "norm2_output": {
+        "tensor_name": "norm2_output",
+        "producer_node": "norm2",
+        "shape": [
+          1,
+          512,
+          896
+        ],
+        "dtype": "int8",
+        "is_weight": false,
+        "num_bytes": 458752
+      }
+    }
+  }
+}

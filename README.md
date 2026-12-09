@@ -2,7 +2,7 @@
 
 **10차 F는 100회 탐색한 대표 6개 조건에서 이전 main보다 최저 EDP를 평균 10.92% 낮췄습니다.** 6개 조건 모두 개선됐습니다. 직전 개발 버전인 9차 B와 비교하면 평균 개선율은 **1.86%**로, 2개 개선·3개 동률·1개 악화였습니다.
 
-[현재 코드](term_project_dse/sa_operators.py) · [실험 결과 CSV](archive/v10f/pairs.csv) · [이전 버전과 Git 이력](archive/README.md) · [실행 환경](#실행-환경)
+[시뮬레이터 결과 갤러리](results/README.md) · [현재 코드](term_project_dse/sa_operators.py) · [실험 결과 CSV](archive/v10f/pairs.csv) · [이전 버전과 Git 이력](archive/README.md) · [실행 환경](#실행-환경)
 
 ## 무엇을 최적화하나
 
@@ -26,6 +26,44 @@
 2. **OP1에서 다른 코어로 탐색을 넓힙니다.** 현재 배치에서 서로 다른 두 쌍 이상이 거절되면 해당 코어를 모두 제외한 쌍을 먼저 검토합니다. 대안이 없으면 기존 후보를 다시 사용합니다.
 
 OP2~OP4의 선택 로직과 SA의 온도·수락 규칙은 9차 B와 같습니다. [9차 B 원본](archive/v10f/9b.py)과 [10차 F 원본](archive/operators/33f09f74ea/sa_operators.py)을 비교할 수 있습니다.
+
+## 시뮬레이터 원본으로 보는 배치 변화
+
+[전체 결과 모음](results/README.md)에서 대표 LG 6개의 **초기 배치와 100회 중 최저 EDP 배치**를 비교할 수 있습니다. 각 실험에는 코어 매핑, DRAM 배치, 링크 전송량, 경로, 지연 시간, Roofline, SA 수렴 그림과 원본 수치가 있습니다. 아래 그림은 NetTLM 시각화 모듈이 출력한 PNG 원본입니다.
+
+### 1. 같은 수의 코어를 다른 위치에 놓으면 어떻게 달라질까?
+
+**BERT-block 과제 Group A · 시드 106120**에서 네 레이어는 모두 처음과 끝에 각각 9개 코어를 사용했습니다. 분할 형상도 같았지만 코어 순서와 텐서의 DRAM 배치가 바뀌었습니다. `q_proj[1]`은 라우터 28에서 3으로, 입력 `x`는 DRAM 라우터 47에서 24로 옮겨졌습니다. `v_proj_output`은 한 조각에서 네 조각으로 나뉘어 라우터 24, 40, 0, 0에 놓였습니다. 두 조각이 같은 DRAM을 쓰므로 실제 사용한 DRAM은 3개입니다.
+
+| 초기 배치 | 최저 EDP 배치 · 97회차 |
+|---|---|
+| ![Group A 초기 코어 매핑](results/test0/initial/layer_mapping_partition_LGA.png) | ![Group A 최적 코어 매핑](results/test0/best/layer_mapping_partition_LGA.png) |
+| ![Group A 초기 링크별 마지막 전송 시각](results/test0/initial/traffic_heatmap_simulation.png) | ![Group A 최적 링크별 마지막 전송 시각](results/test0/best/traffic_heatmap_simulation.png) |
+
+위쪽 그림에서 `레이어[파티션] → 라우터 ID`를 따라가면 같은 파티션이 어느 물리 위치로 이동했는지 확인할 수 있습니다. 아래 화살표의 색은 각 방향에서 마지막 flit이 전송된 시각입니다. 두 그림의 범례가 다르므로 색의 농도보다 **범례의 시간 값**을 비교하세요.
+
+| Group A 실측 지표 | 초기 | 최저 EDP 배치 | 감소율 |
+|---|---:|---:|---:|
+| 지연 시간 | 75,637 ns | 35,474 ns | 53.10% |
+| 에너지 | 0.457018 mJ | 0.398530 mJ | 12.80% |
+| NoC flit-hop | 937,372 | 642,471 | 31.46% |
+| NoP flit-hop | 180,584 | 134,609 | 25.46% |
+| **EDP** | **34,567.47 mJ·ns** | **14,137.45 mJ·ns** | **59.10%** |
+
+이 실행에서는 에너지보다 지연 시간이 더 크게 줄었습니다. 코어와 DRAM 배치가 함께 바뀌었으므로 감소량 전체를 특정 이동 하나의 효과로 볼 수 없습니다. **59.10%는 같은 실행의 시작점 대비 수치**이며, 9차 B의 최저 EDP와 비교한 개선율은 4.60%입니다. [Group A 경로·타이밍·원본 로그](results/test0/README.md)
+
+### 2. 레이어 사이에 코어를 재분배한 경우
+
+**BERT-block Attention · 시드 106122**에서는 `matmul` 14개는 그대로 두고 `softmax`가 8개에서 7개로, `matmul_1`이 14개에서 15개로 바뀌었습니다. 전체 코어 수는 36개입니다. 아래 매핑과 실행 시간 그림을 함께 보면 연산 배치와 구성 요소별 Load·Compute·Store 시간을 대조할 수 있습니다.
+
+| 초기 배치 | 최저 EDP 배치 · 99회차 |
+|---|---|
+| ![Attention 초기 매핑](results/test2/initial/layer_mapping_partition_LG1.png) | ![Attention 최적 매핑](results/test2/best/layer_mapping_partition_LG1.png) |
+| ![Attention 초기 실행 시간](results/test2/initial/time_breakdown.png) | ![Attention 최적 실행 시간](results/test2/best/time_breakdown.png) |
+
+지연 시간은 44,990 ns에서 27,252 ns로, 에너지는 0.330011 mJ에서 0.255361 mJ로 줄었습니다. EDP는 초기 대비 **53.13%**, 같은 시드의 9차 B 대비 **6.79%** 낮았습니다. [Attention 상세 자료](results/test2/README.md) · [6개 조건의 실측 지표](results/metrics.csv)
+
+
 
 ## 실험 결과
 
