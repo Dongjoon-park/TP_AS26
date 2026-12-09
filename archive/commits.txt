@@ -1,0 +1,164 @@
+commit 0b432e811d470848ed907a3b8a612cc6a20fbd44
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Fri Dec 4 21:00:44 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Fri Dec 4 21:00:44 2026 +0900
+
+    Archive TP_AS26 project files
+
+commit 8b3bfaf402cd1c02b55bac7d11aac073707fd9a4
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Fri Dec 4 21:03:08 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Fri Dec 4 21:03:08 2026 +0900
+
+    Use the December 3 policy for collaboration and link measured results
+
+commit 342b3b3b3a08c673248b861608e69e803f38e493
+Author:     Hyossu <9won3560@gmail.com>
+AuthorDate: Sat Dec 5 20:37:08 2026 +0900
+Commit:     Hyossu <9won3560@gmail.com>
+CommitDate: Sat Dec 5 20:37:08 2026 +0900
+
+    Improve OP3 partition and DRAM placement using shared link load
+
+commit e7a32b03b91f2a859396cd14c2f4d3e1da300877
+Merge: 8b3bfaf4 342b3b3b
+Author:     Hyossu <9won3560@gmail.com>
+AuthorDate: Sat Dec 5 20:38:44 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Dec 5 20:38:44 2026 +0900
+
+    Merge pull request #1 from Dongjoon-park/codex/op3-axis-gate
+    
+    OP3 텐서 분할과 DRAM 배치 개선
+
+commit d6796d33aa5d9eafca212a3318c37d05150425a2
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Sun Dec 6 19:43:54 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Sun Dec 6 19:43:54 2026 +0900
+
+    4차 SA 탐색에서 거절된 후보의 반복 평가를 줄이고 README에 결과 요약
+
+commit 1ef8d432d7b77a7466dcb34b89aadbb973c5025c
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Sun Dec 6 19:54:56 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Dec 6 19:54:56 2026 +0900
+
+    Update README.md
+
+commit 2ca9c3f0be0f60e1d02109670e79df6c8dcbed65
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 10:43:18 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Mon Dec 7 10:43:18 2026 +0900
+
+    OP2 코어 이동 시 전송량에 따라 링크 혼잡과 에너지 비용 반영
+
+commit 75b837ad040df719e9f79c0ac667a785dea0b39f
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 10:53:37 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Mon Dec 7 10:53:37 2026 +0900
+
+    README에 4차·7차 17개 조건 비교와 NetTLM 링크별 전송 시각 추가
+
+commit 6a78a291e89fb74d03abe5354aab78d6fd82a278
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:26:57 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 7 11:26:57 2026 +0900
+
+    Update README.md
+
+commit 971a038eae70ff61fef0824bf67f5697d45b6182
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:27:34 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 7 11:27:34 2026 +0900
+
+    Update README.md
+
+commit e72353ef2169dcee0b74ec71ccb65fd0cce9b060
+Author:     Hyossu <9won3560@gmail.com>
+AuthorDate: Sun Dec 6 01:21:09 2026 +0900
+Commit:     Hyossu <9won3560@gmail.com>
+CommitDate: Sun Dec 6 01:21:09 2026 +0900
+
+    Avoid repeating rejected OP4 moves from the same placement
+
+commit e4f77b925f2e36bb22673d9c7f008c2742b14cda
+Merge: e7a32b03 e72353ef
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:26:04 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 7 11:26:04 2026 +0900
+
+    Merge pull request #2 from Dongjoon-park/codex/op4-no-repeat
+    
+    OP4에서 동일 배치의 거절된 DRAM 이동 재평가 줄이기
+
+commit 580ce87cff6c0f4adbc4f9c392405e714583c1d1
+Merge: 971a038e e4f77b92
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:49:06 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Mon Dec 7 11:49:06 2026 +0900
+
+    main의 OP4 변경을 통합하고 검증한 7차 채택 확률 조건 유지
+
+commit 2e194baed4eda39f31cef5b67b7577678ee1f6d3
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:49:06 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Mon Dec 7 11:49:06 2026 +0900
+
+    공식 모델 16종의 초기 대비 EDP 감소율과 32개 실행 결과 추가
+
+commit 62908d1f97fd18ea8867ac8d87ab45445ce0069c
+Merge: e4f77b92 2e194bae
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Mon Dec 7 11:53:09 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Dec 7 11:53:09 2026 +0900
+
+    Merge pull request #3 from Dongjoon-park/pdj
+    
+    7차 LP-SM 탐색 개선 및 공식 모델 16종 EDP 비교
+
+commit bcfb8c54bfc89362836358fd968fbcb303928ed2
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Tue Dec 8 09:18:22 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Tue Dec 8 09:18:22 2026 +0900
+
+    OP0~OP4 후보 선택 개선 및 공식 16개 모델의 7차 대비 EDP 비교
+
+commit efa6f2628c6eb4c2a3c6c4b022d4b0d922697b94
+Merge: 62908d1f bcfb8c54
+Author:     Dongjoon-park <extremedj1234@gmail.com>
+AuthorDate: Tue Dec 8 14:11:53 2026 +0900
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Dec 8 14:11:53 2026 +0900
+
+    Merge pull request #4 from Dongjoon-park/pdj
+    
+    OP0~OP4 전체 선택 개선
+
+commit ee249d5b6f8d20f484c2649d2dc2afa9ad607bfd
+Author:     Hyossu <9won3560@gmail.com>
+AuthorDate: Tue Dec 8 17:40:39 2026 +0900
+Commit:     Hyossu <9won3560@gmail.com>
+CommitDate: Tue Dec 8 17:40:39 2026 +0900
+
+    Rank OP3 partition changes jointly by estimated traffic and EDP
+
+commit d5c63b104cc7b162e37a355a00f0162a973bf4a7
+Author:     Dongjoon Park <extremedj1234@gmail.com>
+AuthorDate: Wed Dec 9 18:53:46 2026 +0900
+Commit:     Dongjoon Park <extremedj1234@gmail.com>
+CommitDate: Wed Dec 9 18:53:46 2026 +0900
+
+    Apply tested v10F SA policy with late split and core-swap diversification
