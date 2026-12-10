@@ -2,7 +2,7 @@
 
 **10차 F는 100회 탐색한 대표 6개 조건에서 이전 main보다 최저 EDP를 평균 10.92% 낮췄습니다.** 6개 조건 모두 개선됐습니다. 직전 개발 버전인 9차 B와 비교하면 평균 개선율은 **1.86%**로, 2개 개선·3개 동률·1개 악화였습니다.
 
-[시뮬레이터 결과 갤러리](results/README.md) · [현재 코드](term_project_dse/sa_operators.py) · [실험 결과 CSV](archive/v10f/pairs.csv) · [이전 버전과 Git 이력](archive/README.md) · [실행 환경](#실행-환경)
+[시뮬레이터 결과 갤러리](results/README.md) · [현재 코드](term_project_dse/sa_operators.py) · [실험 결과 CSV](archive/v10f/pairs.csv) · [OP3 후보 10회·50회 비교](archive/op3-comparison/README.md) · [이전 버전과 Git 이력](archive/README.md) · [실행 환경](#실행-환경)
 
 ## 무엇을 최적화하나
 
